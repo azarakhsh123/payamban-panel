@@ -26,6 +26,8 @@ background:var(--bg);
 color:var(--text);
 }
 
+button,input,select,textarea{font-family:inherit}
+
 .layout{display:flex;min-height:100vh}
 
 .sidebar{
@@ -215,7 +217,6 @@ border:0;
 border-radius:10px;
 padding:11px 20px;
 margin-top:17px;
-font-family:inherit;
 font-weight:700;
 cursor:pointer;
 }
@@ -228,7 +229,6 @@ background:#F8FAFD;
 border-radius:11px;
 padding:13px;
 text-align:right;
-font-family:inherit;
 cursor:pointer;
 color:var(--dark);
 }
@@ -266,7 +266,6 @@ border:1px solid #DCE5F0;
 border-radius:11px;
 padding:13px;
 outline:none;
-font-family:inherit;
 font-size:13px;
 background:#FAFCFF;
 color:#26374A;
@@ -296,7 +295,6 @@ flex-wrap:wrap;
 border:0;
 border-radius:11px;
 padding:13px 25px;
-font-family:inherit;
 cursor:pointer;
 font-weight:700;
 }
@@ -375,44 +373,6 @@ font-size:11px;
 color:#8795A8;
 }
 
-@media(max-width:1000px){
-.stats{grid-template-columns:repeat(2,1fr)}
-.content{grid-template-columns:1fr}
-}
-
-@media(max-width:650px){
-.sidebar{
-width:68px;
-padding:15px 7px;
-}
-
-.logo{padding:5px 3px 25px}
-.logo h2,.logo small,.menu-title,.menu a span:last-child{display:none}
-.logo-icon{width:48px;height:48px}
-
-.menu a{
-justify-content:center;
-padding:14px 5px;
-}
-
-.menu-icon{font-size:20px}
-
-.main{
-margin-right:68px;
-width:calc(100% - 68px);
-padding:16px 12px;
-}
-
-.topbar h1{font-size:17px}
-.stats{gap:10px}
-.stat-card{padding:14px}
-.stat-card h2{font-size:20px}
-.send-form{grid-template-columns:1fr}
-.form-group.full{grid-column:auto}
-}
-
-/* طراحی صفحه ورود */
-
 .login-screen{
 min-height:100vh;
 display:flex;
@@ -464,7 +424,6 @@ border:1px solid #DCE5F0;
 border-radius:10px;
 background:#FAFCFF;
 color:#17365D;
-font-family:inherit;
 font-size:14px;
 outline:none;
 }
@@ -482,7 +441,6 @@ border:none;
 border-radius:10px;
 background:#1565C0;
 color:#fff;
-font-family:inherit;
 font-size:14px;
 font-weight:600;
 cursor:pointer;
@@ -501,6 +459,42 @@ background:#FFF1F1;
 color:#C62828;
 font-size:12px;
 line-height:1.8;
+}
+
+@media(max-width:1000px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.content{grid-template-columns:1fr}
+}
+
+@media(max-width:650px){
+.sidebar{
+width:68px;
+padding:15px 7px;
+}
+
+.logo{padding:5px 3px 25px}
+.logo h2,.logo small,.menu-title,.menu a span:last-child{display:none}
+.logo-icon{width:48px;height:48px}
+
+.menu a{
+justify-content:center;
+padding:14px 5px;
+}
+
+.menu-icon{font-size:20px}
+
+.main{
+margin-right:68px;
+width:calc(100% - 68px);
+padding:16px 12px;
+}
+
+.topbar h1{font-size:17px}
+.stats{gap:10px}
+.stat-card{padding:14px}
+.stat-card h2{font-size:20px}
+.send-form{grid-template-columns:1fr}
+.form-group.full{grid-column:auto}
 }
 </style>
 </head>
@@ -554,6 +548,7 @@ line-height:1.8;
 <div class="menu-title">مدیریت اصلی</div>
 
 <nav class="menu">
+
 <a class="active" onclick="showPage('dashboard',this)">
 <span class="menu-icon">▦</span><span>داشبورد</span>
 </a>
@@ -577,6 +572,7 @@ line-height:1.8;
 <a onclick="showPage('settings',this)">
 <span class="menu-icon">⚙</span><span>تنظیمات</span>
 </a>
+
 </nav>
 </aside>
 
@@ -609,25 +605,37 @@ line-height:1.8;
 <div class="stats">
 
 <div class="stat-card">
-<div class="stat-top"><span>مطالب فعال</span><div class="stat-icon">▤</div></div>
+<div class="stat-top">
+<span>مطالب فعال</span>
+<div class="stat-icon">▤</div>
+</div>
 <p>تعداد مطالب منتشرشده</p>
 <h2 id="statMessages">۰</h2>
 </div>
 
 <div class="stat-card">
-<div class="stat-top"><span>بازدیدها</span><div class="stat-icon">◉</div></div>
+<div class="stat-top">
+<span>بازدیدها</span>
+<div class="stat-icon">◉</div>
+</div>
 <p>مجموع بازدید مطالب</p>
 <h2 id="statViews">۰</h2>
 </div>
 
 <div class="stat-card">
-<div class="stat-top"><span>کاربران</span><div class="stat-icon">♙</div></div>
+<div class="stat-top">
+<span>کاربران</span>
+<div class="stat-icon">♙</div>
+</div>
 <p>دستگاه‌های ثبت‌شده</p>
 <h2>۰</h2>
 </div>
 
 <div class="stat-card">
-<div class="stat-top"><span>پیام کاربران</span><div class="stat-icon">✉</div></div>
+<div class="stat-top">
+<span>پیام کاربران</span>
+<div class="stat-icon">✉</div>
+</div>
 <p>پیام‌های دریافتی</p>
 <h2>۰</h2>
 </div>
@@ -643,6 +651,7 @@ line-height:1.8;
 
 <div class="panel">
 <h3>دسترسی سریع</h3>
+
 <div class="quick">
 
 <button onclick="showPage('send',document.querySelectorAll('.menu a')[2])">
@@ -659,7 +668,6 @@ line-height:1.8;
 
 </div>
 </div>
-
 </div>
 </section>
 
@@ -743,14 +751,13 @@ line-height:1.8;
 </form>
 
 <div class="preview-box" id="previewMessageBox" style="display:none">
-
 <h4>پیش‌نمایش مطلب</h4>
 <h3 id="previewTitle" style="font-size:16px;margin-bottom:10px"></h3>
 <p id="previewCategory" style="color:#1565C0;margin-bottom:10px"></p>
 <p id="previewBody"></p>
 <img id="previewImage" alt="پیش‌نمایش تصویر">
-
 </div>
+
 </div>
 </section>
 
@@ -778,6 +785,7 @@ line-height:1.8;
 <div class="panel">
 <h3>تنظیمات</h3>
 <p class="notice">تنظیمات مدیریتی پنل در این قسمت قرار می‌گیرند.</p>
+<button class="clear-btn" onclick="logoutAdmin()">خروج از حساب مدیر</button>
 </div>
 </section>
 
@@ -791,10 +799,9 @@ line-height:1.8;
 const API_BASE = 'https://payamban-api.ebrahimi5794.workers.dev';
 const TOKEN_KEY = 'payamban_web_admin_token';
 
-
 // مدیریت صفحات
 
-function showPage(id, element) {
+function showPage(id, element){
 
 document.querySelectorAll('.section').forEach(function(page){
 page.classList.remove('active');
@@ -805,11 +812,11 @@ item.classList.remove('active');
 });
 
 var target = document.getElementById(id);
-if(!target) return;
+if(!target)return;
 
 target.classList.add('active');
 
-if(element) element.classList.add('active');
+if(element)element.classList.add('active');
 
 var titles = {
 dashboard:'داشبورد مدیریت',
@@ -828,7 +835,6 @@ loadMessages();
 }
 
 }
-
 
 // پیش‌نمایش مطلب
 
@@ -864,11 +870,9 @@ document.getElementById('previewMessageBox').style.display = 'block';
 
 }
 
-
 function hidePreview(){
 document.getElementById('previewMessageBox').style.display = 'none';
 }
-
 
 // ورود مدیر
 
@@ -936,7 +940,6 @@ button.textContent = 'ورود به پنل';
 
 }
 
-
 // نمایش پنل
 
 function openAdminPanel(){
@@ -948,14 +951,13 @@ loadMessages();
 
 }
 
-
 // بررسی توکن
 
 async function checkAdminLogin(){
 
 var token = sessionStorage.getItem(TOKEN_KEY);
 
-if(!token) return;
+if(!token)return;
 
 try{
 
@@ -986,7 +988,6 @@ console.log('بررسی ورود انجام نشد:',error);
 
 }
 
-
 // خروج مدیر
 
 function logoutAdmin(){
@@ -998,7 +999,6 @@ document.getElementById('loginScreen').style.display = 'flex';
 
 }
 
-
 // دریافت مطالب از سرور
 
 async function loadMessages(){
@@ -1006,7 +1006,7 @@ async function loadMessages(){
 var list = document.getElementById('messageList');
 var status = document.getElementById('messageStatus');
 
-if(!list || !status) return;
+if(!list || !status)return;
 
 var token = sessionStorage.getItem(TOKEN_KEY);
 
@@ -1021,19 +1021,14 @@ list.innerHTML = '';
 try{
 
 var response = await fetch(
-    API_BASE + '/messages?app_key=all&page_key=all',
-    {
-        method: 'GET',
-        headers: {
-            'Authorization': 'Bearer ' + token
-        }
-    }
-);
+API_BASE + '/messages?app_key=all&page_key=all',
+{
 method:'GET',
 headers:{
 'Authorization':'Bearer ' + token
 }
-});
+}
+);
 
 var data = await response.json();
 
@@ -1149,7 +1144,6 @@ status.textContent = 'خطا در دریافت مطالب: ' + error.message;
 }
 
 }
-
 
 // بررسی ورود هنگام باز شدن صفحه
 
