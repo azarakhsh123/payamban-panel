@@ -902,7 +902,14 @@ password:password
 })
 });
 
-var data = await response.json();
+var responseText = await response.text();
+var data;
+
+try {
+    data = JSON.parse(responseText);
+} catch (e) {
+    throw new Error('پاسخ سرور معتبر نیست. وضعیت سرور: ' + response.status);
+}
 
 if(!response.ok || !data.success || !data.token){
 
