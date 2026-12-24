@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -31,206 +31,102 @@ button,input,select,textarea{font-family:inherit}
 .layout{display:flex;min-height:100vh}
 
 .sidebar{
-width:255px;
-background:#fff;
-border-left:1px solid #E8EDF5;
-padding:25px 16px;
-position:fixed;
-right:0;
-top:0;
-bottom:0;
-z-index:5;
+width:255px;background:#fff;border-left:1px solid #E8EDF5;
+padding:25px 16px;position:fixed;right:0;top:0;bottom:0;z-index:5;
 }
 
-.logo{
-display:flex;
-align-items:center;
-gap:12px;
-padding:5px 10px 30px;
-}
-
+.logo{display:flex;align-items:center;gap:12px;padding:5px 10px 30px}
 .logo-icon{
-width:45px;
-height:45px;
-background:var(--blue);
-border-radius:14px;
-color:#fff;
-display:grid;
-place-items:center;
-font-size:23px;
-font-weight:bold;
+width:45px;height:45px;background:var(--blue);border-radius:14px;
+color:#fff;display:grid;place-items:center;font-size:23px;font-weight:bold;
 }
-
 .logo h2{color:var(--dark);font-size:19px}
 .logo small{color:var(--muted);font-size:11px}
 
-.menu-title{
-color:#A0AABC;
-font-size:11px;
-padding:12px;
-}
+.menu-title{color:#A0AABC;font-size:11px;padding:12px}
 
 .menu a{
-display:flex;
-align-items:center;
-gap:12px;
-padding:13px 14px;
-margin:5px 0;
-border-radius:11px;
-color:#68788E;
-text-decoration:none;
-font-size:13px;
-cursor:pointer;
-transition:.2s;
+display:flex;align-items:center;gap:12px;padding:13px 14px;
+margin:5px 0;border-radius:11px;color:#68788E;
+text-decoration:none;font-size:13px;cursor:pointer;transition:.2s;
 }
 
 .menu a:hover,.menu a.active{
-background:var(--light);
-color:var(--blue);
-font-weight:700;
+background:var(--light);color:var(--blue);font-weight:700;
 }
 
-.menu-icon{
-font-size:18px;
-width:23px;
-text-align:center;
-}
+.menu-icon{font-size:18px;width:23px;text-align:center}
 
 .main{
-margin-right:255px;
-width:calc(100% - 255px);
-padding:30px;
+margin-right:255px;width:calc(100% - 255px);padding:30px;
 }
 
 .topbar{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:30px;
-gap:15px;
+display:flex;justify-content:space-between;align-items:center;
+margin-bottom:30px;gap:15px;
 }
 
 .topbar h1{font-size:23px;color:var(--dark)}
 .topbar p{color:var(--muted);font-size:12px;margin-top:5px}
 
 .admin{
-display:flex;
-align-items:center;
-gap:10px;
-background:#fff;
-padding:9px 15px;
-border-radius:13px;
-font-size:12px;
+display:flex;align-items:center;gap:10px;background:#fff;
+padding:9px 15px;border-radius:13px;font-size:12px;
 box-shadow:0 3px 15px #1A3D6610;
 }
 
 .avatar{
-width:37px;
-height:37px;
-border-radius:12px;
-background:var(--light);
-color:var(--blue);
-display:grid;
-place-items:center;
-font-size:18px;
+width:37px;height:37px;border-radius:12px;background:var(--light);
+color:var(--blue);display:grid;place-items:center;font-size:18px;
 }
 
 .stats{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:17px;
-margin-bottom:25px;
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:17px;margin-bottom:25px;
 }
 
 .stat-card{
-background:#fff;
-padding:22px;
-border-radius:17px;
-border:1px solid #EAF0F7;
-box-shadow:0 4px 18px #18365C08;
+background:#fff;padding:22px;border-radius:17px;
+border:1px solid #EAF0F7;box-shadow:0 4px 18px #18365C08;
 }
 
-.stat-top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
 
 .stat-icon{
-width:43px;
-height:43px;
-display:grid;
-place-items:center;
-border-radius:13px;
-background:var(--light);
-color:var(--blue);
-font-size:20px;
+width:43px;height:43px;display:grid;place-items:center;
+border-radius:13px;background:var(--light);color:var(--blue);font-size:20px;
 }
 
-.stat-card p{
-color:var(--muted);
-font-size:12px;
-margin-top:17px;
-}
+.stat-card p{color:var(--muted);font-size:12px;margin-top:17px}
+.stat-card h2{font-size:25px;margin-top:5px;color:var(--dark)}
 
-.stat-card h2{
-font-size:25px;
-margin-top:5px;
-color:var(--dark);
-}
-
-.content{
-display:grid;
-grid-template-columns:1.6fr 1fr;
-gap:18px;
-}
+.content{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
 
 .panel{
-background:#fff;
-border:1px solid #EAF0F7;
-border-radius:17px;
-padding:22px;
-min-height:180px;
+background:#fff;border:1px solid #EAF0F7;border-radius:17px;
+padding:22px;min-height:180px;
 }
 
-.panel h3{
-font-size:15px;
-color:var(--dark);
-margin-bottom:20px;
-}
+.panel h3{font-size:15px;color:var(--dark);margin-bottom:20px}
 
 .welcome{
 background:linear-gradient(120deg,#1565C0,#328CE0);
-color:#fff;
-border-radius:17px;
-padding:27px;
-margin-bottom:22px;
+color:#fff;border-radius:17px;padding:27px;margin-bottom:22px;
 }
 
 .welcome h2{font-size:19px;margin-bottom:9px}
 .welcome p{font-size:12px;opacity:.9;line-height:2}
 
 .welcome button{
-background:#fff;
-color:var(--blue);
-border:0;
-border-radius:10px;
-padding:11px 20px;
-margin-top:17px;
-font-weight:700;
-cursor:pointer;
+background:#fff;color:var(--blue);border:0;border-radius:10px;
+padding:11px 20px;margin-top:17px;font-weight:700;cursor:pointer;
 }
 
 .quick{display:flex;flex-direction:column;gap:10px}
 
 .quick button{
-border:1px solid #E8EFF8;
-background:#F8FAFD;
-border-radius:11px;
-padding:13px;
-text-align:right;
-cursor:pointer;
-color:var(--dark);
+border:1px solid #E8EFF8;background:#F8FAFD;border-radius:11px;
+padding:13px;text-align:right;cursor:pointer;color:var(--dark);
 }
 
 .quick button:hover{background:var(--light)}
@@ -239,226 +135,210 @@ color:var(--dark);
 .section.active{display:block}
 
 .send-form{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:18px;
+display:grid;grid-template-columns:1fr 1fr;gap:18px;
 }
 
-.form-group{
-display:flex;
-flex-direction:column;
-gap:9px;
-}
-
+.form-group{display:flex;flex-direction:column;gap:9px}
 .form-group.full{grid-column:1/-1}
 
 .form-group label{
-font-size:13px;
-font-weight:600;
-color:#17365D;
+font-size:13px;font-weight:600;color:#17365D;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea{
-width:100%;
-border:1px solid #DCE5F0;
-border-radius:11px;
-padding:13px;
-outline:none;
-font-size:13px;
-background:#FAFCFF;
-color:#26374A;
+.form-group input,.form-group select{
+width:100%;border:1px solid #DCE5F0;border-radius:11px;
+padding:13px;outline:none;font-size:13px;background:#FAFCFF;color:#26374A;
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus{
-border-color:#1565C0;
-background:#fff;
+.form-group input:focus,.form-group select:focus{
+border-color:#1565C0;background:#fff;
 }
 
-.form-group textarea{
-min-height:180px;
-resize:vertical;
-line-height:2;
-}
-
-.send-actions{
-display:flex;
-gap:12px;
-margin-top:22px;
-flex-wrap:wrap;
-}
+.send-actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
 
 .send-btn,.clear-btn{
-border:0;
-border-radius:11px;
-padding:13px 25px;
-cursor:pointer;
-font-weight:700;
+border:0;border-radius:11px;padding:13px 25px;
+cursor:pointer;font-weight:700;
 }
 
 .send-btn{background:#1565C0;color:#fff}
 .clear-btn{background:#EDF3FA;color:#315579}
 
+.notice{font-size:12px;color:var(--muted);line-height:2}
+
 .preview-box{
-margin-top:22px;
-padding:18px;
-background:#F4F8FE;
-border:1px solid #E1EAF5;
-border-radius:13px;
+margin-top:22px;padding:18px;background:#F4F8FE;
+border:1px solid #E1EAF5;border-radius:13px;
 }
 
 .preview-box h4{color:#1565C0;margin-bottom:12px}
-
-.preview-box p{
-font-size:13px;
-line-height:2;
-white-space:pre-wrap;
-}
-
 .preview-box img{
-display:none;
-width:100%;
-max-height:250px;
-object-fit:contain;
-margin-top:15px;
-border-radius:12px;
+display:none;width:100%;max-height:250px;object-fit:contain;
+margin-top:15px;border-radius:12px;
 }
 
-.notice{
-font-size:12px;
-color:var(--muted);
-line-height:2;
+.preview-content{
+font-size:14px;line-height:2.2;overflow-wrap:anywhere;
+color:#26374A;
+}
+
+.preview-content p{margin:8px 0}
+.preview-content h2{font-size:20px;margin:12px 0;color:#17365D}
+.preview-content h3{font-size:17px;margin:10px 0;color:#17365D}
+.preview-content ul,.preview-content ol{padding-right:25px;margin:10px 0}
+.preview-content blockquote{
+border-right:4px solid #1565C0;padding:8px 14px;
+margin:12px 0;background:#EAF3FF;border-radius:7px;
 }
 
 .message-card{
-border:1px solid #E1EAF5;
-border-radius:13px;
-padding:17px;
-margin-top:13px;
-background:#FAFCFF;
+border:1px solid #E1EAF5;border-radius:13px;
+padding:17px;margin-top:13px;background:#FAFCFF;
 }
 
-.message-card h4{
-color:#17365D;
-font-size:15px;
-margin-bottom:10px;
-}
+.message-card h4{color:#17365D;font-size:15px;margin-bottom:10px}
 
 .message-card .message-body{
-font-size:13px;
-line-height:2;
-color:#52657C;
-white-space:pre-wrap;
-overflow-wrap:anywhere;
+font-size:13px;line-height:2;color:#52657C;
+white-space:pre-wrap;overflow-wrap:anywhere;
 }
 
 .message-card img{
-width:100%;
-max-height:230px;
-object-fit:contain;
-border-radius:10px;
-margin-top:12px;
+width:100%;max-height:230px;object-fit:contain;
+border-radius:10px;margin-top:12px;
 }
 
 .message-info{
-display:flex;
-justify-content:space-between;
-flex-wrap:wrap;
-gap:8px;
-margin-top:15px;
-font-size:11px;
-color:#8795A8;
+display:flex;justify-content:space-between;flex-wrap:wrap;
+gap:8px;margin-top:15px;font-size:11px;color:#8795A8;
+}
+
+/* ویرایشگر حرفه‌ای */
+
+.editor-wrapper{
+border:1px solid #DCE5F0;border-radius:13px;
+overflow:hidden;background:#fff;
+}
+
+.editor-toolbar{
+background:#F5F8FC;border-bottom:1px solid #E2EAF4;
+padding:10px;display:flex;flex-wrap:wrap;gap:7px;
+align-items:center;
+}
+
+.tool-btn{
+width:36px;height:35px;border:1px solid #DCE5F0;
+border-radius:8px;background:#fff;color:#315579;
+cursor:pointer;font-size:14px;display:grid;place-items:center;
+transition:.2s;
+}
+
+.tool-btn:hover,.tool-btn:focus{
+background:#EAF3FF;border-color:#1565C0;color:#1565C0;
+}
+
+.tool-btn:active{transform:scale(.94)}
+
+.tool-separator{
+width:1px;height:25px;background:#DCE5F0;margin:0 3px;
+}
+
+.tool-select{
+height:35px;border:1px solid #DCE5F0;border-radius:8px;
+background:#fff;color:#315579;padding:0 8px;
+font-size:12px;outline:none;
+}
+
+.color-tool{
+width:36px;height:35px;border:1px solid #DCE5F0;
+border-radius:8px;background:#fff;display:grid;
+place-items:center;position:relative;cursor:pointer;
+color:#315579;font-weight:bold;
+}
+
+.color-tool input{
+position:absolute;inset:0;width:100%;height:100%;
+opacity:0;cursor:pointer;
+}
+
+.editor-area{
+min-height:260px;max-height:600px;overflow-y:auto;
+padding:18px;outline:none;font-size:14px;
+line-height:2.2;color:#26374A;text-align:right;
+direction:rtl;overflow-wrap:anywhere;
+}
+
+.editor-area:empty:before{
+content:attr(data-placeholder);color:#A0AABC;pointer-events:none;
+}
+
+.editor-area p{margin:7px 0}
+.editor-area h2{font-size:21px;color:#17365D;margin:12px 0}
+.editor-area h3{font-size:18px;color:#17365D;margin:10px 0}
+.editor-area ul,.editor-area ol{padding-right:25px}
+.editor-area blockquote{
+border-right:4px solid #1565C0;padding:8px 14px;
+background:#F0F6FF;border-radius:7px;margin:12px 0;
+}
+
+.editor-footer{
+display:flex;justify-content:space-between;gap:10px;
+flex-wrap:wrap;padding:10px 14px;background:#FAFCFF;
+border-top:1px solid #E8EFF7;color:#8795A8;font-size:11px;
+}
+
+.editor-footer strong{color:#315579}
+
+.editor-help{
+font-size:11px;color:#8795A8;line-height:2;margin-top:9px;
 }
 
 .login-screen{
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px;
-background:#EAF3FF;
-direction:rtl;
+min-height:100vh;display:flex;align-items:center;
+justify-content:center;padding:20px;background:#EAF3FF;direction:rtl;
 }
 
 .login-card{
-width:100%;
-max-width:400px;
-padding:30px;
-background:#fff;
-border-radius:20px;
-box-shadow:0 10px 35px rgba(23,54,93,.10);
+width:100%;max-width:400px;padding:30px;background:#fff;
+border-radius:20px;box-shadow:0 10px 35px rgba(23,54,93,.10);
 }
 
 .login-card h2{
-margin:0 0 10px;
-color:#17365D;
-text-align:center;
-font-size:22px;
+margin:0 0 10px;color:#17365D;text-align:center;font-size:22px;
 }
 
 .login-card p{
-margin:0 0 25px;
-color:#718096;
-text-align:center;
-font-size:13px;
+margin:0 0 25px;color:#718096;text-align:center;font-size:13px;
 }
 
 .login-field{margin-bottom:18px}
 
 .login-field label{
-display:block;
-margin-bottom:8px;
-color:#17365D;
-font-size:13px;
-font-weight:600;
+display:block;margin-bottom:8px;color:#17365D;
+font-size:13px;font-weight:600;
 }
 
 .login-field input{
-display:block;
-width:100%;
-padding:13px;
-border:1px solid #DCE5F0;
-border-radius:10px;
-background:#FAFCFF;
-color:#17365D;
-font-size:14px;
-outline:none;
+display:block;width:100%;padding:13px;border:1px solid #DCE5F0;
+border-radius:10px;background:#FAFCFF;color:#17365D;
+font-size:14px;outline:none;
 }
 
-.login-field input:focus{
-border-color:#1565C0;
-background:#fff;
-}
+.login-field input:focus{border-color:#1565C0;background:#fff}
 
 .login-submit{
-display:block;
-width:100%;
-padding:14px;
-border:none;
-border-radius:10px;
-background:#1565C0;
-color:#fff;
-font-size:14px;
-font-weight:600;
-cursor:pointer;
+display:block;width:100%;padding:14px;border:none;
+border-radius:10px;background:#1565C0;color:#fff;
+font-size:14px;font-weight:600;cursor:pointer;
 }
 
 .login-submit:hover{background:#0D47A1}
 .login-submit:disabled{opacity:.6;cursor:wait}
 
 .login-error{
-display:none;
-margin-bottom:15px;
-padding:10px;
-border:1px solid #FFDADA;
-border-radius:8px;
-background:#FFF1F1;
-color:#C62828;
-font-size:12px;
-line-height:1.8;
+display:none;margin-bottom:15px;padding:10px;
+border:1px solid #FFDADA;border-radius:8px;
+background:#FFF1F1;color:#C62828;font-size:12px;line-height:1.8;
 }
 
 @media(max-width:1000px){
@@ -467,34 +347,23 @@ line-height:1.8;
 }
 
 @media(max-width:650px){
-.sidebar{
-width:68px;
-padding:15px 7px;
-}
-
+.sidebar{width:68px;padding:15px 7px}
 .logo{padding:5px 3px 25px}
 .logo h2,.logo small,.menu-title,.menu a span:last-child{display:none}
 .logo-icon{width:48px;height:48px}
-
-.menu a{
-justify-content:center;
-padding:14px 5px;
-}
-
+.menu a{justify-content:center;padding:14px 5px}
 .menu-icon{font-size:20px}
-
-.main{
-margin-right:68px;
-width:calc(100% - 68px);
-padding:16px 12px;
-}
-
+.main{margin-right:68px;width:calc(100% - 68px);padding:16px 12px}
 .topbar h1{font-size:17px}
 .stats{gap:10px}
 .stat-card{padding:14px}
 .stat-card h2{font-size:20px}
 .send-form{grid-template-columns:1fr}
 .form-group.full{grid-column:auto}
+.editor-toolbar{gap:5px;padding:7px}
+.tool-btn,.color-tool{width:32px;height:32px}
+.tool-select{max-width:100px}
+.editor-area{min-height:220px;padding:13px}
 }
 </style>
 </head>
@@ -505,14 +374,12 @@ padding:16px 12px;
 
 <div class="login-screen" id="loginScreen">
 <div class="login-card">
-
 <h2>ورود به پیام‌بان</h2>
 <p>پنل مدیریت محتوای پیام‌بان</p>
 
 <div class="login-error" id="loginError"></div>
 
 <form onsubmit="loginAdmin(event)">
-
 <div class="login-field">
 <label>ایمیل مدیر</label>
 <input type="email" id="loginEmail" required placeholder="ایمیل مدیر">
@@ -523,10 +390,7 @@ padding:16px 12px;
 <input type="password" id="loginPassword" required placeholder="رمز عبور">
 </div>
 
-<button class="login-submit" id="loginButton" type="submit">
-ورود به پنل
-</button>
-
+<button class="login-submit" id="loginButton" type="submit">ورود به پنل</button>
 </form>
 </div>
 </div>
@@ -536,7 +400,6 @@ padding:16px 12px;
 <div class="layout" id="adminLayout" style="display:none;">
 
 <aside class="sidebar">
-
 <div class="logo">
 <div class="logo-icon">پ</div>
 <div>
@@ -548,31 +411,24 @@ padding:16px 12px;
 <div class="menu-title">مدیریت اصلی</div>
 
 <nav class="menu">
-
 <a class="active" onclick="showPage('dashboard',this)">
 <span class="menu-icon">▦</span><span>داشبورد</span>
 </a>
-
 <a onclick="showPage('messages',this)">
 <span class="menu-icon">✉</span><span>مدیریت مطالب</span>
 </a>
-
 <a onclick="showPage('send',this)">
 <span class="menu-icon">＋</span><span>ارسال مطلب</span>
 </a>
-
 <a onclick="showPage('users',this)">
 <span class="menu-icon">♙</span><span>پیام کاربران</span>
 </a>
-
 <a onclick="showPage('statistics',this)">
 <span class="menu-icon">▥</span><span>آمار و گزارش</span>
 </a>
-
 <a onclick="showPage('settings',this)">
 <span class="menu-icon">⚙</span><span>تنظیمات</span>
 </a>
-
 </nav>
 </aside>
 
@@ -583,7 +439,6 @@ padding:16px 12px;
 <h1 id="pageTitle">داشبورد مدیریت</h1>
 <p>مدیریت هوشمند محتوای پیام‌بان</p>
 </div>
-
 <div class="admin">
 <div class="avatar">♙</div>
 <span>مدیر سیستم</span>
@@ -605,37 +460,25 @@ padding:16px 12px;
 <div class="stats">
 
 <div class="stat-card">
-<div class="stat-top">
-<span>مطالب فعال</span>
-<div class="stat-icon">▤</div>
-</div>
+<div class="stat-top"><span>مطالب فعال</span><div class="stat-icon">▤</div></div>
 <p>تعداد مطالب منتشرشده</p>
 <h2 id="statMessages">۰</h2>
 </div>
 
 <div class="stat-card">
-<div class="stat-top">
-<span>بازدیدها</span>
-<div class="stat-icon">◉</div>
-</div>
+<div class="stat-top"><span>بازدیدها</span><div class="stat-icon">◉</div></div>
 <p>مجموع بازدید مطالب</p>
 <h2 id="statViews">۰</h2>
 </div>
 
 <div class="stat-card">
-<div class="stat-top">
-<span>کاربران</span>
-<div class="stat-icon">♙</div>
-</div>
+<div class="stat-top"><span>کاربران</span><div class="stat-icon">♙</div></div>
 <p>دستگاه‌های ثبت‌شده</p>
 <h2>۰</h2>
 </div>
 
 <div class="stat-card">
-<div class="stat-top">
-<span>پیام کاربران</span>
-<div class="stat-icon">✉</div>
-</div>
+<div class="stat-top"><span>پیام کاربران</span><div class="stat-icon">✉</div></div>
 <p>پیام‌های دریافتی</p>
 <h2>۰</h2>
 </div>
@@ -643,7 +486,6 @@ padding:16px 12px;
 </div>
 
 <div class="content">
-
 <div class="panel">
 <h3>فعالیت‌های اخیر</h3>
 <p class="notice">هنوز فعالیتی ثبت نشده است.</p>
@@ -651,21 +493,10 @@ padding:16px 12px;
 
 <div class="panel">
 <h3>دسترسی سریع</h3>
-
 <div class="quick">
-
-<button onclick="showPage('send',document.querySelectorAll('.menu a')[2])">
-＋ ارسال مطلب جدید
-</button>
-
-<button onclick="showPage('messages',document.querySelectorAll('.menu a')[1])">
-▤ مشاهده مطالب
-</button>
-
-<button onclick="showPage('statistics',document.querySelectorAll('.menu a')[4])">
-▥ مشاهده آمار
-</button>
-
+<button onclick="showPage('send',document.querySelectorAll('.menu a')[2])">＋ ارسال مطلب جدید</button>
+<button onclick="showPage('messages',document.querySelectorAll('.menu a')[1])">▤ مشاهده مطالب</button>
+<button onclick="showPage('statistics',document.querySelectorAll('.menu a')[4])">▥ مشاهده آمار</button>
 </div>
 </div>
 </div>
@@ -674,23 +505,14 @@ padding:16px 12px;
 <!-- مدیریت مطالب -->
 
 <section class="section" id="messages">
-
 <div class="panel">
 
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px">
-
 <h3 style="margin:0">مطالب منتشرشده</h3>
-
-<button onclick="loadMessages()" class="send-btn">
-↻ بروزرسانی
-</button>
-
+<button onclick="loadMessages()" class="send-btn">↻ بروزرسانی</button>
 </div>
 
-<p id="messageStatus" class="notice">
-برای دریافت مطالب، منتظر بمانید...
-</p>
-
+<p id="messageStatus" class="notice">برای دریافت مطالب، منتظر بمانید...</p>
 <div id="messageList"></div>
 
 </div>
@@ -699,7 +521,6 @@ padding:16px 12px;
 <!-- ارسال مطلب -->
 
 <section class="section" id="send">
-
 <div class="panel">
 
 <h3>ارسال مطلب جدید</h3>
@@ -731,9 +552,75 @@ padding:16px 12px;
 </select>
 </div>
 
+<!-- ویرایشگر متن -->
+
 <div class="form-group full">
-<label for="msgBody">متن مطلب</label>
-<textarea id="msgBody" placeholder="متن مطلب را وارد کنید..." required></textarea>
+<label>متن مطلب</label>
+
+<div class="editor-wrapper">
+
+<div class="editor-toolbar">
+
+<button type="button" class="tool-btn" title="ضخیم" onmousedown="keepEditorSelection(event)" onclick="editorCommand('bold')"><b>B</b></button>
+<button type="button" class="tool-btn" title="مورب" onmousedown="keepEditorSelection(event)" onclick="editorCommand('italic')"><i>I</i></button>
+<button type="button" class="tool-btn" title="زیرخط" onmousedown="keepEditorSelection(event)" onclick="editorCommand('underline')"><u>U</u></button>
+
+<span class="tool-separator"></span>
+
+<button type="button" class="tool-btn" title="راست‌چین" onmousedown="keepEditorSelection(event)" onclick="editorCommand('justifyRight')">☰</button>
+<button type="button" class="tool-btn" title="وسط‌چین" onmousedown="keepEditorSelection(event)" onclick="editorCommand('justifyCenter')">≡</button>
+<button type="button" class="tool-btn" title="چپ‌چین" onmousedown="keepEditorSelection(event)" onclick="editorCommand('justifyLeft')">☷</button>
+
+<span class="tool-separator"></span>
+
+<button type="button" class="tool-btn" title="فهرست نشانه‌ای" onmousedown="keepEditorSelection(event)" onclick="editorCommand('insertUnorderedList')">•≡</button>
+<button type="button" class="tool-btn" title="فهرست شماره‌ای" onmousedown="keepEditorSelection(event)" onclick="editorCommand('insertOrderedList')">1.</button>
+
+<select class="tool-select" title="سبک عنوان" onchange="formatHeading(this.value)">
+<option value="">سبک متن</option>
+<option value="p">متن معمولی</option>
+<option value="h2">عنوان بزرگ</option>
+<option value="h3">عنوان متوسط</option>
+</select>
+
+<span class="tool-separator"></span>
+
+<label class="color-tool" title="رنگ متن">
+A
+<input type="color" value="#1565C0" onchange="changeTextColor(this.value)">
+</label>
+
+<button type="button" class="tool-btn" title="درج لینک" onmousedown="keepEditorSelection(event)" onclick="insertEditorLink()">🔗</button>
+
+<span class="tool-separator"></span>
+
+<button type="button" class="tool-btn" title="بازگشت" onmousedown="keepEditorSelection(event)" onclick="editorCommand('undo')">↶</button>
+<button type="button" class="tool-btn" title="انجام مجدد" onmousedown="keepEditorSelection(event)" onclick="editorCommand('redo')">↷</button>
+<button type="button" class="tool-btn" title="پاک‌کردن قالب‌بندی" onmousedown="keepEditorSelection(event)" onclick="editorCommand('removeFormat')">Tx</button>
+
+</div>
+
+<div
+id="msgEditor"
+class="editor-area"
+contenteditable="true"
+spellcheck="true"
+data-placeholder="متن مطلب را اینجا بنویسید..."
+></div>
+
+<div class="editor-footer">
+<span>تعداد کلمات: <strong id="wordCount">۰</strong></span>
+<span>تعداد کاراکترها: <strong id="charCount">۰</strong></span>
+</div>
+
+</div>
+
+<textarea id="msgBody" hidden></textarea>
+
+<p class="editor-help">
+برای قالب‌بندی، ابتدا متن موردنظر را انتخاب کنید و سپس ابزار مناسب را بزنید.
+</p>
+
 </div>
 
 <div class="form-group full">
@@ -745,7 +632,7 @@ padding:16px 12px;
 
 <div class="send-actions">
 <button type="submit" class="send-btn">مشاهده پیش‌نمایش</button>
-<button type="reset" class="clear-btn" onclick="hidePreview()">پاک کردن فرم</button>
+<button type="reset" class="clear-btn">پاک کردن فرم</button>
 </div>
 
 </form>
@@ -754,7 +641,7 @@ padding:16px 12px;
 <h4>پیش‌نمایش مطلب</h4>
 <h3 id="previewTitle" style="font-size:16px;margin-bottom:10px"></h3>
 <p id="previewCategory" style="color:#1565C0;margin-bottom:10px"></p>
-<p id="previewBody"></p>
+<div id="previewBody" class="preview-content"></div>
 <img id="previewImage" alt="پیش‌نمایش تصویر">
 </div>
 
@@ -836,6 +723,245 @@ loadMessages();
 
 }
 
+// ابزارهای ویرایشگر
+
+var savedEditorRange = null;
+
+var editor = document.getElementById('msgEditor');
+
+function keepEditorSelection(event){
+event.preventDefault();
+saveEditorSelection();
+}
+
+function saveEditorSelection(){
+
+if(!editor)return;
+
+var selection = window.getSelection();
+
+if(selection && selection.rangeCount > 0){
+
+var range = selection.getRangeAt(0);
+
+if(editor.contains(range.commonAncestorContainer)){
+savedEditorRange = range.cloneRange();
+}
+
+}
+
+}
+
+function restoreEditorSelection(){
+
+if(!editor)return;
+
+editor.focus();
+
+if(savedEditorRange){
+
+var selection = window.getSelection();
+selection.removeAllRanges();
+selection.addRange(savedEditorRange);
+
+}
+
+}
+
+function editorCommand(command){
+
+restoreEditorSelection();
+
+document.execCommand(command,false,null);
+
+saveEditorSelection();
+updateEditorCounts();
+
+}
+
+function formatHeading(tag){
+
+if(!tag)return;
+
+restoreEditorSelection();
+
+document.execCommand('formatBlock',false,tag);
+
+saveEditorSelection();
+updateEditorCounts();
+
+}
+
+function changeTextColor(color){
+
+restoreEditorSelection();
+
+document.execCommand('foreColor',false,color);
+
+saveEditorSelection();
+
+}
+
+function insertEditorLink(){
+
+restoreEditorSelection();
+
+var url = prompt('آدرس لینک را وارد کنید:');
+
+if(!url)return;
+
+url = url.trim();
+
+if(!/^https?:\/\//i.test(url)){
+alert('آدرس لینک باید با http:// یا https:// شروع شود.');
+return;
+}
+
+document.execCommand('createLink',false,url);
+
+saveEditorSelection();
+
+}
+
+function updateEditorCounts(){
+
+if(!editor)return;
+
+var text = editor.innerText || '';
+
+var trimmed = text.trim();
+
+var words = trimmed
+? trimmed.split(/\s+/).filter(Boolean).length
+: 0;
+
+document.getElementById('wordCount').textContent =
+words.toLocaleString('fa-IR');
+
+document.getElementById('charCount').textContent =
+text.replace(/\n/g,'').length.toLocaleString('fa-IR');
+
+document.getElementById('msgBody').value =
+editor.innerHTML.trim();
+
+}
+
+if(editor){
+
+editor.addEventListener('keyup',function(){
+saveEditorSelection();
+updateEditorCounts();
+});
+
+editor.addEventListener('mouseup',saveEditorSelection);
+
+editor.addEventListener('input',function(){
+saveEditorSelection();
+updateEditorCounts();
+});
+
+}
+
+// پاک‌سازی HTML و حفظ قالب‌بندی‌های مجاز
+
+function sanitizeEditorHTML(html){
+
+var template = document.createElement('template');
+template.innerHTML = html;
+
+var allowedTags = [
+'P','BR','DIV','SPAN','STRONG','B','EM','I','U',
+'UL','OL','LI','H2','H3','A','BLOCKQUOTE'
+];
+
+function cleanNode(node){
+
+Array.from(node.childNodes).forEach(function(child){
+
+if(child.nodeType === Node.ELEMENT_NODE){
+
+if(!allowedTags.includes(child.tagName)){
+
+var fragment = document.createDocumentFragment();
+
+while(child.firstChild){
+fragment.appendChild(child.firstChild);
+}
+
+child.replaceWith(fragment);
+return;
+
+}
+
+Array.from(child.attributes).forEach(function(attr){
+
+var name = attr.name.toLowerCase();
+
+if(name === 'style'){
+
+var safeStyles = [];
+
+var align = child.style.textAlign;
+var color = child.style.color;
+
+if(['right','left','center','justify'].includes(align)){
+safeStyles.push('text-align:' + align);
+}
+
+if(/^#[0-9a-f]{3,8}$/i.test(color) ||
+/^rgb\(/i.test(color)){
+safeStyles.push('color:' + color);
+}
+
+if(safeStyles.length){
+child.setAttribute('style',safeStyles.join(';'));
+}else{
+child.removeAttribute('style');
+}
+
+}else if(child.tagName === 'A' && name === 'href'){
+
+try{
+
+var link = new URL(attr.value);
+
+if(link.protocol !== 'http:' && link.protocol !== 'https:'){
+child.removeAttribute('href');
+}else{
+child.setAttribute('target','_blank');
+child.setAttribute('rel','noopener noreferrer');
+}
+
+}catch(error){
+child.removeAttribute('href');
+}
+
+}else{
+
+child.removeAttribute(attr.name);
+
+}
+
+});
+
+cleanNode(child);
+
+}else if(child.nodeType === Node.COMMENT_NODE){
+
+child.remove();
+
+}
+
+});
+
+}
+
+cleanNode(template.content);
+
+return template.innerHTML;
+
+}
+
 // پیش‌نمایش مطلب
 
 function previewMessage(event){
@@ -844,12 +970,22 @@ event.preventDefault();
 
 var title = document.getElementById('msgTitle').value.trim();
 var category = document.getElementById('msgCategory').value;
-var body = document.getElementById('msgBody').value.trim();
 var image = document.getElementById('msgImage').value.trim();
+
+var editorText = editor.innerText.trim();
+
+if(!title || !category || !editorText){
+alert('لطفاً عنوان، دسته‌بندی و متن مطلب را وارد کنید.');
+return;
+}
+
+updateEditorCounts();
+
+var safeHTML = sanitizeEditorHTML(editor.innerHTML);
 
 document.getElementById('previewTitle').textContent = title;
 document.getElementById('previewCategory').textContent = category;
-document.getElementById('previewBody').textContent = body;
+document.getElementById('previewBody').innerHTML = safeHTML;
 
 var img = document.getElementById('previewImage');
 
@@ -859,20 +995,46 @@ alert('تصویر قابل نمایش نیست. لینک تصویر را برر�
 };
 
 if(image){
+
 img.src = image;
 img.style.display = 'block';
+
 }else{
+
 img.removeAttribute('src');
 img.style.display = 'none';
+
 }
 
 document.getElementById('previewMessageBox').style.display = 'block';
 
 }
 
+// پاک‌کردن پیش‌نمایش
+
 function hidePreview(){
+
 document.getElementById('previewMessageBox').style.display = 'none';
+
 }
+
+// پاک‌کردن فرم ویرایشگر
+
+document.getElementById('messageForm').addEventListener('reset',function(){
+
+setTimeout(function(){
+
+editor.innerHTML = '';
+document.getElementById('msgBody').value = '';
+
+savedEditorRange = null;
+
+updateEditorCounts();
+hidePreview();
+
+},0);
+
+});
 
 // ورود مدیر
 
@@ -906,9 +1068,9 @@ var responseText = await response.text();
 var data;
 
 try {
-    data = JSON.parse(responseText);
+data = JSON.parse(responseText);
 } catch (e) {
-    throw new Error('پاسخ سرور معتبر نیست. وضعیت سرور: ' + response.status);
+throw new Error('پاسخ سرور معتبر نیست. وضعیت سرور: ' + response.status);
 }
 
 if(!response.ok || !data.success || !data.token){
@@ -975,7 +1137,8 @@ headers:{
 }
 });
 
-var data = await response.json();
+var responseText = await response.text();
+var data = JSON.parse(responseText);
 
 if(response.ok && data.success){
 
@@ -1037,7 +1200,8 @@ headers:{
 }
 );
 
-var data = await response.json();
+var responseText = await response.text();
+var data = JSON.parse(responseText);
 
 if(!response.ok){
 throw new Error(data.error || 'خطا در دریافت اطلاعات سرور');
@@ -1168,4 +1332,3 @@ checkAdminLogin();
 
 </body>
 </html>
-```
