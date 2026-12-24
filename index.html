@@ -552,8 +552,6 @@ background:#FFF1F1;color:#C62828;font-size:12px;line-height:1.8;
 </select>
 </div>
 
-<!-- ویرایشگر متن -->
-
 <div class="form-group full">
 <label>متن مطلب</label>
 
@@ -686,6 +684,26 @@ data-placeholder="متن مطلب را اینجا بنویسید..."
 const API_BASE = 'https://payamban-api.ebrahimi5794.workers.dev';
 const TOKEN_KEY = 'payamban_web_admin_token';
 
+// استفاده از localStorage برای ماندگاری ورود
+// انتقال توکن قدیمی از sessionStorage به localStorage
+
+(function migrateOldToken(){
+
+    var savedToken = localStorage.getItem(TOKEN_KEY);
+
+    if(!savedToken){
+
+        var oldToken = sessionStorage.getItem(TOKEN_KEY);
+
+        if(oldToken){
+            localStorage.setItem(TOKEN_KEY,oldToken);
+            sessionStorage.removeItem(TOKEN_KEY);
+        }
+
+    }
+
+})();
+
 // مدیریت صفحات
 
 function showPage(id, element){
@@ -726,7 +744,6 @@ loadMessages();
 // ابزارهای ویرایشگر
 
 var savedEditorRange = null;
-
 var editor = document.getElementById('msgEditor');
 
 function keepEditorSelection(event){
@@ -828,7 +845,6 @@ function updateEditorCounts(){
 if(!editor)return;
 
 var text = editor.innerText || '';
-
 var trimmed = text.trim();
 
 var words = trimmed
@@ -881,6 +897,8 @@ Array.from(node.childNodes).forEach(function(child){
 if(child.nodeType === Node.ELEMENT_NODE){
 
 if(!allowedTags.includes(child.tagName)){
+
+cleanNode(child);
 
 var fragment = document.createDocumentFragment();
 
@@ -995,15 +1013,11 @@ alert('تصویر قابل نمایش نیست. لینک تصویر را برر�
 };
 
 if(image){
-
 img.src = image;
 img.style.display = 'block';
-
 }else{
-
 img.removeAttribute('src');
 img.style.display = 'none';
-
 }
 
 document.getElementById('previewMessageBox').style.display = 'block';
@@ -1067,9 +1081,9 @@ password:password
 var responseText = await response.text();
 var data;
 
-try {
+try{
 data = JSON.parse(responseText);
-} catch (e) {
+}catch(e){
 throw new Error('پاسخ سرور معتبر نیست. وضعیت سرور: ' + response.status);
 }
 
@@ -1085,7 +1099,9 @@ data.error === 'Invalid email or password'
 
 }
 
-sessionStorage.setItem(TOKEN_KEY,data.token);
+// ذخیره دائمی توکن ورود
+localStorage.setItem(TOKEN_KEY,data.token);
+sessionStorage.removeItem(TOKEN_KEY);
 
 document.getElementById('loginPassword').value = '';
 
@@ -1120,13 +1136,15 @@ loadMessages();
 
 }
 
-// بررسی توکن
+// بررسی توکن بدون خروج ناخواسته
 
 async function checkAdminLogin(){
 
-var token = sessionStorage.getItem(TOKEN_KEY);
+var token = localStorage.getItem(TOKEN_KEY);
 
-if(!token)return;
+if(!token){
+return;
+}
 
 try{
 
@@ -1138,30 +1156,58 @@ headers:{
 });
 
 var responseText = await response.text();
-var data = JSON.parse(responseText);
+var data;
 
-if(response.ok && data.success){
+try{
+data = JSON.parse(responseText);
+}catch(error){
+console.log('پاسخ بررسی ورود قابل خواندن نیست.');
+return;
+}
+
+// فقط پاسخ قطعی 401 باعث خروج می‌شود
+if(response.status === 401){
+
+localStorage.removeItem(TOKEN_KEY);
+sessionStorage.removeItem(TOKEN_KEY);
+
+document.getElementById('adminLayout').style.display = 'none';
+document.getElementById('loginScreen').style.display = 'flex';
+
+return;
+
+}
+
+// خطای سرور یا پاسخ نامشخص باعث خروج نمی‌شود
+if(!response.ok){
+console.log('خطای موقت سرور در بررسی ورود:',response.status);
+return;
+}
+
+if(data && data.success === true){
 
 openAdminPanel();
 
 }else{
 
-sessionStorage.removeItem(TOKEN_KEY);
+console.log('اعتبار توکن تأیید نشد؛ توکن فعلاً حفظ شد.');
 
 }
 
 }catch(error){
 
-console.log('بررسی ورود انجام نشد:',error);
+// قطع اینترنت یا خطای شبکه نباید نشست را پاک کند
+console.log('بررسی ورود انجام نشد؛ نشست حفظ شد:',error);
 
 }
 
 }
 
-// خروج مدیر
+// خروج دستی مدیر
 
 function logoutAdmin(){
 
+localStorage.removeItem(TOKEN_KEY);
 sessionStorage.removeItem(TOKEN_KEY);
 
 document.getElementById('adminLayout').style.display = 'none';
@@ -1178,7 +1224,7 @@ var status = document.getElementById('messageStatus');
 
 if(!list || !status)return;
 
-var token = sessionStorage.getItem(TOKEN_KEY);
+var token = localStorage.getItem(TOKEN_KEY);
 
 if(!token){
 status.textContent = 'ابتدا وارد حساب مدیر شوید.';
@@ -1201,7 +1247,19 @@ headers:{
 );
 
 var responseText = await response.text();
-var data = JSON.parse(responseText);
+var data;
+
+try{
+data = JSON.parse(responseText);
+}catch(error){
+throw new Error('پاسخ سرور معتبر نیست. وضعیت: ' + response.status);
+}
+
+// خطای احراز هویت قطعی
+if(response.status === 401){
+logoutAdmin();
+return;
+}
 
 if(!response.ok){
 throw new Error(data.error || 'خطا در دریافت اطلاعات سرور');
