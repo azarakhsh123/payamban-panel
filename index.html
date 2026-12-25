@@ -1,1 +1,618 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل مدیریت پیام‌بان</title>
+
+<style>
+:root{
+ --blue:#1565c0;
+ --blue2:#1976d2;
+ --dark:#183153;
+ --bg:#f3f6fb;
+ --white:#fff;
+ --muted:#718096;
+ --border:#e4eaf2;
+ --red:#d32f2f;
+ --green:#16834a;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--dark);
+ font-family:Tahoma,Arial,sans-serif;
+ font-size:14px;
+}
+header{
+ background:linear-gradient(120deg,#0d47a1,#1976d2);
+ color:white;
+ padding:27px 15px;
+ text-align:center;
+ box-shadow:0 4px 18px #1565c033;
+}
+header h2{margin:0 0 9px;font-size:23px}
+header p{margin:0;color:#e3efff;font-size:12px}
+main{max-width:1150px;margin:25px auto;padding:0 15px}
+.card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:22px;
+ margin-bottom:18px;
+ box-shadow:0 5px 20px #18315309;
+}
+h3{margin:0 0 20px;font-size:18px;color:var(--dark)}
+.hidden{display:none!important}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:13px;
+ margin-bottom:20px;
+}
+.stat{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:20px 10px;
+ text-align:center;
+ box-shadow:0 4px 15px #18315308;
+}
+.stat span{display:block;color:var(--muted);font-size:13px}
+.stat b{
+ display:block;
+ font-size:27px;
+ color:var(--blue);
+ margin-top:12px;
+}
+.tabs{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-bottom:22px;
+}
+button{
+ border:0;
+ border-radius:10px;
+ padding:12px 18px;
+ background:var(--blue);
+ color:white;
+ font:inherit;
+ cursor:pointer;
+ transition:.2s;
+}
+button:hover{background:#0d47a1;transform:translateY(-1px)}
+button.light{background:#eaf2ff;color:var(--blue)}
+button.light:hover{background:#d9e8ff}
+button.red{background:var(--red)}
+button.green{background:var(--green)}
+.tabs button{flex:1;min-width:120px}
+input,textarea,select{
+ width:100%;
+ padding:13px 14px;
+ margin:7px 0 15px;
+ border:1px solid #dce4ef;
+ border-radius:10px;
+ background:#fff;
+ color:var(--dark);
+ font:inherit;
+ outline:none;
+}
+input:focus,textarea:focus,select:focus{
+ border-color:var(--blue2);
+ box-shadow:0 0 0 3px #1976d21a;
+}
+textarea{min-height:130px;resize:vertical;line-height:2}
+label{display:block;font-size:13px;color:#43536a}
+.tablebox{
+ width:100%;
+ overflow-x:auto;
+ border:1px solid var(--border);
+ border-radius:12px;
+ margin-top:15px;
+}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{
+ padding:14px 12px;
+ border-bottom:1px solid var(--border);
+ text-align:right;
+ font-size:13px;
+ vertical-align:middle;
+}
+th{background:#f4f7fc;color:#52647d;font-weight:bold}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#fafcff}
+small{color:var(--muted);line-height:1.8}
+#message{
+ display:none;
+ margin:12px 0 20px;
+ padding:13px;
+ border-radius:10px;
+ line-height:1.8;
+}
+.ok{background:#e8f5e9;color:#176b35!important}
+.err{background:#ffebee;color:#a21b1b!important}
+.loginbox{
+ max-width:430px;
+ margin:65px auto;
+}
+.loginbox h3{text-align:center}
+.loginbox button{width:100%;margin-top:5px}
+.sectionhead{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:15px;
+}
+.sectionhead h3{margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
+.checkrow{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ margin:12px 0 20px;
+}
+.checkrow input{width:auto;margin:0}
+.footer{
+ text-align:center;
+ color:#94a3b8;
+ font-size:12px;
+ padding:10px 0 25px;
+}
+@media(max-width:850px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:550px){
+ main{padding:0 10px;margin:14px auto}
+ header{padding:23px 10px}
+ header h2{font-size:20px}
+ .card{padding:15px;border-radius:13px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .stat{padding:16px 7px}
+ .stat b{font-size:23px}
+ .tabs button{min-width:calc(50% - 8px);padding:11px 8px}
+ button{padding:11px 13px;font-size:12px}
+ h3{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>پنل مدیریت پیام‌بان</h2>
+<p>سامانه مدیریت مطالب و برنامه‌ها</p>
+</header>
+
+<main>
+
+<div id="login" class="card loginbox">
+<h3>ورود مدیر</h3>
+<label>ایمیل مدیر</label>
+<input id="email" type="email" placeholder="ایمیل مدیر">
+<label>رمز عبور</label>
+<input id="password" type="password" placeholder="رمز عبور">
+<button onclick="login()">ورود به پنل</button>
+</div>
+
+<div id="dashboard" class="hidden">
+
+<div class="grid">
+<div class="stat"><span>مطالب فعال</span><b id="active">۰</b></div>
+<div class="stat"><span>بازدیدها</span><b id="views">۰</b></div>
+<div class="stat"><span>کاربران آنلاین</span><b id="online">۰</b></div>
+<div class="stat"><span>پیام کاربران</span><b id="inbox">۰</b></div>
+<div class="stat"><span>خوانده‌نشده</span><b id="unread">۰</b></div>
+</div>
+
+<div class="card">
+
+<div class="tabs">
+<button onclick="showTab('posts')">مطالب منتشرشده</button>
+<button onclick="showTab('inboxTab')">پیام کاربران</button>
+<button onclick="showTab('versionTab')">نسخه برنامه</button>
+<button class="red" onclick="logout()">خروج</button>
+</div>
+
+<div id="message"></div>
+
+<section id="posts">
+<div class="sectionhead">
+<h3>مدیریت مطالب</h3>
+<button onclick="newPost()">＋ انتشار مطلب جدید</button>
+</div>
+
+<label>جست‌وجو</label>
+<input id="search" placeholder="جست‌وجو در عنوان و متن مطالب..." oninput="renderPosts()">
+
+<label>فیلتر برنامه</label>
+<select id="filter" onchange="renderPosts()">
+<option value="">همه برنامه‌ها</option>
+<option value="all">عمومی</option>
+<option value="payamban">پیام‌بان</option>
+<option value="calculator">ماشین‌حساب</option>
+</select>
+
+<button class="light" onclick="loadPosts()">بروزرسانی فهرست</button>
+
+<div class="tablebox">
+<table>
+<thead>
+<tr>
+<th>عنوان مطلب</th>
+<th>برنامه</th>
+<th>شناسه</th>
+<th>بازدید</th>
+<th>عملیات</th>
+</tr>
+</thead>
+<tbody id="postRows"></tbody>
+</table>
+</div>
+</section>
+
+<section id="inboxTab" class="hidden">
+<div class="sectionhead">
+<h3>پیام‌های کاربران</h3>
+<button class="light" onclick="loadInbox()">بروزرسانی</button>
+</div>
+<div class="tablebox">
+<table>
+<thead>
+<tr>
+<th>موضوع و پیام</th>
+<th>برنامه</th>
+<th>وضعیت</th>
+<th>عملیات</th>
+</tr>
+</thead>
+<tbody id="inboxRows"></tbody>
+</table>
+</div>
+</section>
+
+<section id="versionTab" class="hidden">
+<h3>مدیریت نسخه برنامه</h3>
+
+<label>انتخاب برنامه</label>
+<select id="versionApp">
+<option value="calculator">ماشین‌حساب</option>
+<option value="payamban">پیام‌بان</option>
+</select>
+
+<button class="light" onclick="loadVersion()">دریافت نسخه فعلی</button>
+
+<label>شماره نسخه</label>
+<input id="versionCode" type="number" min="1">
+
+<label>نام نسخه</label>
+<input id="versionName" placeholder="مثلاً 2.0">
+
+<label>لینک مستقیم APK</label>
+<input id="downloadUrl" type="url" placeholder="https://...">
+
+<label>پیام بروزرسانی</label>
+<textarea id="versionMessage" placeholder="متن پیام بروزرسانی..."></textarea>
+
+<label class="checkrow">
+<input id="forceUpdate" type="checkbox">
+بروزرسانی اجباری
+</label>
+
+<button onclick="saveVersion()">ذخیره نسخه</button>
+</section>
+
+</div>
+</div>
+
+<div id="editor" class="card hidden">
+<h3 id="editorTitle">انتشار مطلب</h3>
+
+<input id="messageId" type="hidden">
+
+<label>عنوان مطلب</label>
+<input id="title" placeholder="عنوان مطلب">
+
+<label>برنامه</label>
+<select id="appKey">
+<option value="all">همه برنامه‌ها</option>
+<option value="payamban">پیام‌بان</option>
+<option value="calculator">ماشین‌حساب</option>
+</select>
+
+<label>موضوع یا دسته‌بندی</label>
+<input id="subject" placeholder="موضوع مطلب">
+
+<label>شناسه صفحه</label>
+<input id="pageKey" value="all">
+
+<label>متن مطلب</label>
+<textarea id="body" placeholder="متن مطلب را بنویسید..."></textarea>
+
+<label>آدرس تصویر</label>
+<input id="imageUrl" type="url" placeholder="https://...">
+
+<label>لینک مطلب</label>
+<input id="linkUrl" type="url" placeholder="https://...">
+
+<button onclick="savePost()">ذخیره مطلب</button>
+<button class="light" onclick="closeEditor()">انصراف</button>
+</div>
+
+<div class="footer">سامانه مدیریت پیام‌بان</div>
+
+</main>
+
+<script>
+const API="https://payamban-api.ebrahimi5794.workers.dev";
+let token=sessionStorage.getItem("payamban_token")||"";
+let posts=[];
+let inbox=[];
+
+function msg(t,error=false){
+const e=document.getElementById("message");
+e.style.display="block";
+e.className=error?"err":"ok";
+e.textContent=t;
+}
+
+async function api(path,method="GET",data=null){
+const headers={"Content-Type":"application/json"};
+if(token)headers.Authorization="Bearer "+token;
+
+const response=await fetch(API+path,{
+method,
+headers,
+body:data?JSON.stringify(data):undefined
+});
+
+let result;
+try{result=await response.json();}
+catch(e){throw new Error("پاسخ سرور معتبر نیست");}
+
+if(!response.ok||result.success===false)
+throw new Error(result.error||"خطای سرور");
+
+return result;
+}
+
+async function login(){
+try{
+const r=await api("/login","POST",{
+email:document.getElementById("email").value.trim(),
+password:document.getElementById("password").value
+});
+
+token=r.token;
+if(!token)throw new Error("توکن دریافت نشد");
+
+sessionStorage.setItem("payamban_token",token);
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+
+await refreshAll();
+}catch(e){alert(e.message);}
+}
+
+async function logout(){
+token="";
+sessionStorage.removeItem("payamban_token");
+location.reload();
+}
+
+async function refreshAll(){
+try{
+await api("/verify");
+await loadStats();
+await loadPosts();
+}catch(e){
+alert(e.message);
+logout();
+}
+}
+
+async function loadStats(){
+const s=await api("/stats");
+document.getElementById("active").textContent=s.active_messages??0;
+document.getElementById("views").textContent=s.total_reads??0;
+document.getElementById("online").textContent=s.online_total??0;
+document.getElementById("inbox").textContent=s.user_messages??0;
+document.getElementById("unread").textContent=s.unread_user_messages??0;
+}
+
+async function loadPosts(){
+try{
+const r=await api("/admin/messages");
+posts=r.messages||[];
+renderPosts();
+}catch(e){msg(e.message,true);}
+}
+
+function renderPosts(){
+const q=document.getElementById("search").value.toLowerCase();
+const f=document.getElementById("filter").value;
+
+const list=posts.filter(p=>{
+const content=(p.title+" "+p.subject+" "+p.message).toLowerCase();
+return (!q||content.includes(q))&&(!f||p.app_key===f);
+});
+
+document.getElementById("postRows").innerHTML=list.map(p=>`
+<tr>
+<td><b>${esc(p.title)}</b><br><small>${esc((p.message||"").slice(0,100))}</small></td>
+<td>${esc(p.app_key)}</td>
+<td>${p.id}</td>
+<td>${p.views||0}</td>
+<td>
+<div class="actions">
+<button class="light" onclick="editPost(${p.id})">ویرایش</button>
+<button class="red" onclick="deletePost(${p.id})">حذف</button>
+</div>
+</td>
+</tr>
+`).join("")||'<tr><td colspan="5">مطلبی وجود ندارد</td></tr>';
+}
+
+function esc(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function newPost(){
+document.getElementById("editorTitle").textContent="انتشار مطلب جدید";
+document.getElementById("messageId").value="";
+document.getElementById("title").value="";
+document.getElementById("subject").value="";
+document.getElementById("body").value="";
+document.getElementById("appKey").value="all";
+document.getElementById("pageKey").value="all";
+document.getElementById("imageUrl").value="";
+document.getElementById("linkUrl").value="";
+document.getElementById("editor").classList.remove("hidden");
+document.getElementById("editor").scrollIntoView({behavior:"smooth"});
+}
+
+function editPost(id){
+const p=posts.find(x=>Number(x.id)===Number(id));
+if(!p)return;
+
+document.getElementById("editorTitle").textContent="ویرایش مطلب";
+document.getElementById("messageId").value=p.id;
+document.getElementById("title").value=p.title||"";
+document.getElementById("subject").value=p.subject||"";
+document.getElementById("body").value=p.message||"";
+document.getElementById("appKey").value=p.app_key||"all";
+document.getElementById("pageKey").value=p.page_key||"all";
+document.getElementById("imageUrl").value=p.image_url||"";
+document.getElementById("linkUrl").value=p.link_url||"";
+document.getElementById("editor").classList.remove("hidden");
+document.getElementById("editor").scrollIntoView({behavior:"smooth"});
+}
+
+function closeEditor(){
+document.getElementById("editor").classList.add("hidden");
+}
+
+async function savePost(){
+const id=document.getElementById("messageId").value;
+const data={
+title:document.getElementById("title").value.trim(),
+subject:document.getElementById("subject").value.trim(),
+message:document.getElementById("body").value.trim(),
+app_key:document.getElementById("appKey").value,
+page_key:document.getElementById("pageKey").value.trim()||"all",
+image_url:document.getElementById("imageUrl").value.trim()||null,
+link_url:document.getElementById("linkUrl").value.trim()||null
+};
+
+if(!data.title||!data.message){
+alert("عنوان و متن مطلب الزامی است");
+return;
+}
+
+if(id)data.message_id=Number(id);
+
+try{
+await api(id?"/edit-message":"/send","POST",data);
+closeEditor();
+await loadPosts();
+await loadStats();
+msg(id?"مطلب ویرایش شد":"مطلب منتشر شد");
+}catch(e){alert(e.message);}
+}
+
+async function deletePost(id){
+if(!confirm("این مطلب برای همیشه حذف شود؟"))return;
+try{
+await api("/delete-message","POST",{message_id:Number(id)});
+await loadPosts();
+await loadStats();
+msg("مطلب حذف شد");
+}catch(e){msg(e.message,true);}
+}
+
+function showTab(id){
+["posts","inboxTab","versionTab"].forEach(x=>
+document.getElementById(x).classList.toggle("hidden",x!==id)
+);
+if(id==="inboxTab")loadInbox();
+if(id==="versionTab")loadVersion();
+}
+
+async function loadInbox(){
+try{
+const r=await api("/admin/user-messages");
+inbox=r.messages||[];
+document.getElementById("inboxRows").innerHTML=inbox.map(m=>`
+<tr>
+<td><b>${esc(m.subject||"بدون موضوع")}</b><br>${esc(m.message)}</td>
+<td>${esc(m.app_key)}</td>
+<td>${Number(m.is_read)===1?"خوانده‌شده":"خوانده‌نشده"}</td>
+<td>${Number(m.is_read)===1?"—":`<button class="light" onclick="markRead(${Number(m.id)})">علامت خوانده‌شده</button>`}</td>
+</tr>
+`).join("")||'<tr><td colspan="4">پیامی وجود ندارد</td></tr>';
+}catch(e){msg(e.message,true);}
+}
+
+async function markRead(id){
+try{
+await api("/admin/user-message/read","POST",{id});
+await loadInbox();
+await loadStats();
+msg("پیام خوانده‌شده ثبت شد");
+}catch(e){msg(e.message,true);}
+}
+
+async function loadVersion(){
+try{
+const app=document.getElementById("versionApp").value;
+const r=await api("/app-version?app_key="+encodeURIComponent(app));
+
+if(!r.available){
+document.getElementById("versionCode").value="";
+document.getElementById("versionName").value="";
+document.getElementById("downloadUrl").value="";
+document.getElementById("versionMessage").value="";
+document.getElementById("forceUpdate").checked=false;
+alert("هنوز نسخه‌ای ثبت نشده است");
+return;
+}
+
+document.getElementById("versionCode").value=r.version_code;
+document.getElementById("versionName").value=r.version_name;
+document.getElementById("downloadUrl").value=r.download_url;
+document.getElementById("versionMessage").value=r.message||"";
+document.getElementById("forceUpdate").checked=!!r.force_update;
+}catch(e){alert(e.message);}
+}
+
+async function saveVersion(){
+const data={
+app_key:document.getElementById("versionApp").value,
+version_code:Number(document.getElementById("versionCode").value),
+version_name:document.getElementById("versionName").value.trim(),
+download_url:document.getElementById("downloadUrl").value.trim(),
+message:document.getElementById("versionMessage").value.trim(),
+force_update:document.getElementById("forceUpdate").checked
+};
+
+try{
+await api("/admin/app-version","POST",data);
+alert("نسخه با موفقیت ذخیره شد");
+}catch(e){alert(e.message);}
+}
+
+if(token){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+refreshAll();
+}
+</script>
+
+</body>
+</html>
