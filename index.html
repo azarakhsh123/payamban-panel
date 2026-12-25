@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -162,6 +163,34 @@ small{color:var(--muted);line-height:1.8}
  font-size:12px;
  padding:10px 0 25px;
 }
+
+/* ویرایشگر متن شبیه وردپرس */
+.editor-help{
+ color:var(--muted);
+ font-size:12px;
+ line-height:2;
+ margin:-5px 0 12px;
+}
+.tox-tinymce{
+ border:1px solid #dce4ef!important;
+ border-radius:10px!important;
+ overflow:hidden!important;
+}
+.tox .tox-toolbar,
+.tox .tox-toolbar__overflow,
+.tox .tox-toolbar__primary{
+ background:#f7f9fc!important;
+}
+.tox .tox-edit-area::before{
+ border:0!important;
+}
+.tox .tox-statusbar{
+ direction:ltr!important;
+}
+.tox .tox-edit-area iframe{
+ background:#fff!important;
+}
+
 @media(max-width:850px){
  .grid{grid-template-columns:repeat(3,1fr)}
 }
@@ -178,6 +207,10 @@ small{color:var(--muted);line-height:1.8}
  h3{font-size:16px}
 }
 </style>
+
+<!-- کتابخانه ویرایشگر TinyMCE -->
+<script src="https://cdn.jsdelivr.net/npm/tinymce@7/tinymce.min.js"></script>
+
 </head>
 
 <body>
@@ -330,9 +363,13 @@ small{color:var(--muted);line-height:1.8}
 <input id="pageKey" value="all">
 
 <label>متن مطلب</label>
+<p class="editor-help">
+متن خود را در ویرایشگر بنویسید و قالب‌بندی کنید. قالب‌بندی هنگام ارسال به سرور به‌صورت HTML ذخیره می‌شود.
+</p>
+
 <textarea id="body" placeholder="متن مطلب را بنویسید..."></textarea>
 
-<label>آدرس تصویر</label>
+<label>آدرس تصویر اصلی مطلب</label>
 <input id="imageUrl" type="url" placeholder="https://...">
 
 <label>لینک مطلب</label>
@@ -348,268 +385,657 @@ small{color:var(--muted);line-height:1.8}
 
 <script>
 const API="https://payamban-api.ebrahimi5794.workers.dev";
+
+/* کلید توکن فعلی حفظ شده است */
 let token=sessionStorage.getItem("payamban_token")||"";
+
 let posts=[];
 let inbox=[];
+let editorReady=false;
 
+/* پیام‌های پنل */
 function msg(t,error=false){
-const e=document.getElementById("message");
-e.style.display="block";
-e.className=error?"err":"ok";
-e.textContent=t;
+ const e=document.getElementById("message");
+ e.style.display="block";
+ e.className=error?"err":"ok";
+ e.textContent=t;
 }
 
+/* ارتباط با سرور */
 async function api(path,method="GET",data=null){
-const headers={"Content-Type":"application/json"};
-if(token)headers.Authorization="Bearer "+token;
 
-const response=await fetch(API+path,{
-method,
-headers,
-body:data?JSON.stringify(data):undefined
-});
+ const headers={"Content-Type":"application/json"};
 
-let result;
-try{result=await response.json();}
-catch(e){throw new Error("پاسخ سرور معتبر نیست");}
+ if(token){
+  headers.Authorization="Bearer "+token;
+ }
 
-if(!response.ok||result.success===false)
-throw new Error(result.error||"خطای سرور");
+ const response=await fetch(API+path,{
+  method,
+  headers,
+  body:data?JSON.stringify(data):undefined
+ });
 
-return result;
+ let result;
+
+ try{
+  result=await response.json();
+ }catch(e){
+  throw new Error("پاسخ سرور معتبر نیست");
+ }
+
+ if(!response.ok||result.success===false){
+  throw new Error(result.error||"خطای سرور");
+ }
+
+ return result;
 }
 
+/* ورود مدیر */
 async function login(){
-try{
-const r=await api("/login","POST",{
-email:document.getElementById("email").value.trim(),
-password:document.getElementById("password").value
-});
 
-token=r.token;
-if(!token)throw new Error("توکن دریافت نشد");
+ try{
 
-sessionStorage.setItem("payamban_token",token);
-document.getElementById("login").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
+  const r=await api("/login","POST",{
+   email:document.getElementById("email").value.trim(),
+   password:document.getElementById("password").value
+  });
 
-await refreshAll();
-}catch(e){alert(e.message);}
+  token=r.token;
+
+  if(!token){
+   throw new Error("توکن دریافت نشد");
+  }
+
+  sessionStorage.setItem("payamban_token",token);
+
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  await refreshAll();
+
+ }catch(e){
+  alert(e.message);
+ }
 }
 
+/* خروج */
 async function logout(){
-token="";
-sessionStorage.removeItem("payamban_token");
-location.reload();
+
+ token="";
+
+ sessionStorage.removeItem("payamban_token");
+
+ location.reload();
 }
 
+/* بروزرسانی اطلاعات */
 async function refreshAll(){
-try{
-await api("/verify");
-await loadStats();
-await loadPosts();
-}catch(e){
-alert(e.message);
-logout();
-}
+
+ try{
+
+  await api("/verify");
+
+  await loadStats();
+  await loadPosts();
+
+ }catch(e){
+
+  alert(e.message);
+  logout();
+
+ }
 }
 
+/* آمار */
 async function loadStats(){
-const s=await api("/stats");
-document.getElementById("active").textContent=s.active_messages??0;
-document.getElementById("views").textContent=s.total_reads??0;
-document.getElementById("online").textContent=s.online_total??0;
-document.getElementById("inbox").textContent=s.user_messages??0;
-document.getElementById("unread").textContent=s.unread_user_messages??0;
+
+ const s=await api("/stats");
+
+ document.getElementById("active").textContent=s.active_messages??0;
+ document.getElementById("views").textContent=s.total_reads??0;
+ document.getElementById("online").textContent=s.online_total??0;
+ document.getElementById("inbox").textContent=s.user_messages??0;
+ document.getElementById("unread").textContent=s.unread_user_messages??0;
 }
 
+/* دریافت مطالب */
 async function loadPosts(){
-try{
-const r=await api("/admin/messages");
-posts=r.messages||[];
-renderPosts();
-}catch(e){msg(e.message,true);}
+
+ try{
+
+  const r=await api("/admin/messages");
+
+  posts=r.messages||[];
+
+  renderPosts();
+
+ }catch(e){
+
+  msg(e.message,true);
+
+ }
 }
 
+/* حذف تگ‌های HTML برای نمایش خلاصه مطلب در جدول */
+function plainText(value){
+
+ return String(value??"")
+  .replace(/<[^>]*>/g," ")
+  .replace(/&nbsp;/g," ")
+  .replace(/\s+/g," ")
+  .trim();
+}
+
+/* نمایش مطالب */
 function renderPosts(){
-const q=document.getElementById("search").value.toLowerCase();
-const f=document.getElementById("filter").value;
 
-const list=posts.filter(p=>{
-const content=(p.title+" "+p.subject+" "+p.message).toLowerCase();
-return (!q||content.includes(q))&&(!f||p.app_key===f);
-});
+ const q=document.getElementById("search").value.toLowerCase();
+ const f=document.getElementById("filter").value;
 
-document.getElementById("postRows").innerHTML=list.map(p=>`
-<tr>
-<td><b>${esc(p.title)}</b><br><small>${esc((p.message||"").slice(0,100))}</small></td>
-<td>${esc(p.app_key)}</td>
-<td>${p.id}</td>
-<td>${p.views||0}</td>
-<td>
-<div class="actions">
-<button class="light" onclick="editPost(${p.id})">ویرایش</button>
-<button class="red" onclick="deletePost(${p.id})">حذف</button>
-</div>
-</td>
-</tr>
-`).join("")||'<tr><td colspan="5">مطلبی وجود ندارد</td></tr>';
+ const list=posts.filter(p=>{
+
+  const content=(
+   (p.title||"")+" "+
+   (p.subject||"")+" "+
+   plainText(p.message)
+  ).toLowerCase();
+
+  return (!q||content.includes(q))&&(!f||p.app_key===f);
+
+ });
+
+ document.getElementById("postRows").innerHTML=list.map(p=>`
+
+  <tr>
+   <td>
+    <b>${esc(p.title)}</b>
+    <br>
+    <small>${esc(plainText(p.message).slice(0,100))}</small>
+   </td>
+
+   <td>${esc(p.app_key)}</td>
+   <td>${esc(p.id)}</td>
+   <td>${esc(p.views||0)}</td>
+
+   <td>
+    <div class="actions">
+     <button class="light" onclick="editPost(${Number(p.id)})">ویرایش</button>
+     <button class="red" onclick="deletePost(${Number(p.id)})">حذف</button>
+    </div>
+   </td>
+  </tr>
+
+ `).join("")||'<tr><td colspan="5">مطلبی وجود ندارد</td></tr>';
 }
 
+/* ایمن‌سازی متن‌های نمایشی */
 function esc(v){
-return String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+
 }
 
-function newPost(){
-document.getElementById("editorTitle").textContent="انتشار مطلب جدید";
-document.getElementById("messageId").value="";
-document.getElementById("title").value="";
-document.getElementById("subject").value="";
-document.getElementById("body").value="";
-document.getElementById("appKey").value="all";
-document.getElementById("pageKey").value="all";
-document.getElementById("imageUrl").value="";
-document.getElementById("linkUrl").value="";
-document.getElementById("editor").classList.remove("hidden");
-document.getElementById("editor").scrollIntoView({behavior:"smooth"});
+/* راه‌اندازی ویرایشگر TinyMCE */
+async function initRichEditor(){
+
+ if(editorReady && tinymce.get("body")){
+  return;
+ }
+
+ if(typeof tinymce==="undefined"){
+  throw new Error("ویرایشگر بارگذاری نشد. اتصال اینترنت را بررسی کنید.");
+ }
+
+ await tinymce.init({
+
+  target:document.getElementById("body"),
+
+  height:380,
+
+  menubar:"edit insert view format table",
+
+  plugins:[
+   "lists",
+   "link",
+   "image",
+   "table",
+   "code",
+   "wordcount",
+   "directionality",
+   "autolink"
+  ],
+
+  toolbar:[
+   "undo redo | blocks | bold italic underline strikethrough",
+   "forecolor backcolor | alignright aligncenter alignleft alignjustify",
+   "bullist numlist | outdent indent",
+   "link image table | ltr rtl | removeformat code"
+  ],
+
+  toolbar_mode:"sliding",
+
+  directionality:"rtl",
+
+  language:"en",
+
+  branding:false,
+  promotion:false,
+
+  resize:true,
+  statusbar:true,
+
+  image_title:true,
+  image_caption:true,
+  automatic_uploads:false,
+
+  link_default_target:"_blank",
+
+  block_formats:
+   "پاراگراف=p; عنوان ۱=h1; عنوان ۲=h2; عنوان ۳=h3; عنوان ۴=h4; نقل قول=blockquote",
+
+  content_style:`
+   body{
+    direction:rtl;
+    text-align:right;
+    font-family:Tahoma,Arial,sans-serif;
+    font-size:15px;
+    line-height:2.1;
+    color:#183153;
+    padding:12px;
+   }
+   img{
+    max-width:100%;
+    height:auto;
+    border-radius:8px;
+   }
+   a{
+    color:#1565c0;
+   }
+   blockquote{
+    border-right:4px solid #1565c0;
+    margin-right:0;
+    padding-right:14px;
+    color:#52647d;
+   }
+  `,
+
+  setup:function(editor){
+
+   editor.on("init",function(){
+
+    editorReady=true;
+
+   });
+
+  }
+
+ });
+
+ editorReady=true;
 }
 
-function editPost(id){
-const p=posts.find(x=>Number(x.id)===Number(id));
-if(!p)return;
+/* تنظیم محتوای ویرایشگر */
+function setEditorContent(value){
 
-document.getElementById("editorTitle").textContent="ویرایش مطلب";
-document.getElementById("messageId").value=p.id;
-document.getElementById("title").value=p.title||"";
-document.getElementById("subject").value=p.subject||"";
-document.getElementById("body").value=p.message||"";
-document.getElementById("appKey").value=p.app_key||"all";
-document.getElementById("pageKey").value=p.page_key||"all";
-document.getElementById("imageUrl").value=p.image_url||"";
-document.getElementById("linkUrl").value=p.link_url||"";
-document.getElementById("editor").classList.remove("hidden");
-document.getElementById("editor").scrollIntoView({behavior:"smooth"});
+ const editor=typeof tinymce!=="undefined"
+  ?tinymce.get("body")
+  :null;
+
+ if(editor){
+  editor.setContent(value||"");
+ }else{
+  document.getElementById("body").value=value||"";
+ }
+
 }
 
+/* دریافت محتوای HTML ویرایشگر */
+function getEditorContent(){
+
+ const editor=typeof tinymce!=="undefined"
+  ?tinymce.get("body")
+  :null;
+
+ if(editor){
+
+  editor.save();
+
+  return editor.getContent();
+
+ }
+
+ return document.getElementById("body").value;
+
+}
+
+/* انتشار مطلب جدید */
+async function newPost(){
+
+ document.getElementById("editorTitle").textContent="انتشار مطلب جدید";
+
+ document.getElementById("messageId").value="";
+ document.getElementById("title").value="";
+ document.getElementById("subject").value="";
+ document.getElementById("appKey").value="all";
+ document.getElementById("pageKey").value="all";
+ document.getElementById("imageUrl").value="";
+ document.getElementById("linkUrl").value="";
+
+ document.getElementById("editor").classList.remove("hidden");
+
+ try{
+
+  await initRichEditor();
+
+  setEditorContent("");
+
+  document.getElementById("editor").scrollIntoView({
+   behavior:"smooth",
+   block:"start"
+  });
+
+ }catch(e){
+
+  alert(e.message);
+
+ }
+
+}
+
+/* ویرایش مطلب قبلی */
+async function editPost(id){
+
+ const p=posts.find(x=>Number(x.id)===Number(id));
+
+ if(!p)return;
+
+ document.getElementById("editorTitle").textContent="ویرایش مطلب";
+
+ document.getElementById("messageId").value=p.id;
+ document.getElementById("title").value=p.title||"";
+ document.getElementById("subject").value=p.subject||"";
+ document.getElementById("appKey").value=p.app_key||"all";
+ document.getElementById("pageKey").value=p.page_key||"all";
+ document.getElementById("imageUrl").value=p.image_url||"";
+ document.getElementById("linkUrl").value=p.link_url||"";
+
+ document.getElementById("editor").classList.remove("hidden");
+
+ try{
+
+  await initRichEditor();
+
+  setEditorContent(p.message||"");
+
+  document.getElementById("editor").scrollIntoView({
+   behavior:"smooth",
+   block:"start"
+  });
+
+ }catch(e){
+
+  alert(e.message);
+
+ }
+
+}
+
+/* بستن ویرایشگر */
 function closeEditor(){
-document.getElementById("editor").classList.add("hidden");
+
+ document.getElementById("editor").classList.add("hidden");
+
 }
 
+/* ذخیره یا ویرایش مطلب */
 async function savePost(){
-const id=document.getElementById("messageId").value;
-const data={
-title:document.getElementById("title").value.trim(),
-subject:document.getElementById("subject").value.trim(),
-message:document.getElementById("body").value.trim(),
-app_key:document.getElementById("appKey").value,
-page_key:document.getElementById("pageKey").value.trim()||"all",
-image_url:document.getElementById("imageUrl").value.trim()||null,
-link_url:document.getElementById("linkUrl").value.trim()||null
-};
 
-if(!data.title||!data.message){
-alert("عنوان و متن مطلب الزامی است");
-return;
+ const id=document.getElementById("messageId").value;
+
+ const data={
+
+  title:document.getElementById("title").value.trim(),
+
+  subject:document.getElementById("subject").value.trim(),
+
+  /* متن قالب‌بندی‌شده HTML */
+  message:getEditorContent().trim(),
+
+  app_key:document.getElementById("appKey").value,
+
+  page_key:
+   document.getElementById("pageKey").value.trim()||"all",
+
+  image_url:
+   document.getElementById("imageUrl").value.trim()||null,
+
+  link_url:
+   document.getElementById("linkUrl").value.trim()||null
+
+ };
+
+ if(!data.title||!plainText(data.message)){
+  alert("عنوان و متن مطلب الزامی است");
+  return;
+ }
+
+ if(id){
+  data.message_id=Number(id);
+ }
+
+ try{
+
+  await api(id?"/edit-message":"/send","POST",data);
+
+  closeEditor();
+
+  await loadPosts();
+  await loadStats();
+
+  msg(id?"مطلب ویرایش شد":"مطلب منتشر شد");
+
+ }catch(e){
+
+  alert(e.message);
+
+ }
+
 }
 
-if(id)data.message_id=Number(id);
-
-try{
-await api(id?"/edit-message":"/send","POST",data);
-closeEditor();
-await loadPosts();
-await loadStats();
-msg(id?"مطلب ویرایش شد":"مطلب منتشر شد");
-}catch(e){alert(e.message);}
-}
-
+/* حذف مطلب */
 async function deletePost(id){
-if(!confirm("این مطلب برای همیشه حذف شود؟"))return;
-try{
-await api("/delete-message","POST",{message_id:Number(id)});
-await loadPosts();
-await loadStats();
-msg("مطلب حذف شد");
-}catch(e){msg(e.message,true);}
+
+ if(!confirm("این مطلب برای همیشه حذف شود؟"))return;
+
+ try{
+
+  await api("/delete-message","POST",{
+   message_id:Number(id)
+  });
+
+  await loadPosts();
+  await loadStats();
+
+  msg("مطلب حذف شد");
+
+ }catch(e){
+
+  msg(e.message,true);
+
+ }
+
 }
 
+/* تغییر تب */
 function showTab(id){
-["posts","inboxTab","versionTab"].forEach(x=>
-document.getElementById(x).classList.toggle("hidden",x!==id)
-);
-if(id==="inboxTab")loadInbox();
-if(id==="versionTab")loadVersion();
+
+ ["posts","inboxTab","versionTab"].forEach(x=>
+  document.getElementById(x).classList.toggle("hidden",x!==id)
+ );
+
+ if(id==="inboxTab")loadInbox();
+
+ if(id==="versionTab")loadVersion();
+
 }
 
+/* دریافت پیام کاربران */
 async function loadInbox(){
-try{
-const r=await api("/admin/user-messages");
-inbox=r.messages||[];
-document.getElementById("inboxRows").innerHTML=inbox.map(m=>`
-<tr>
-<td><b>${esc(m.subject||"بدون موضوع")}</b><br>${esc(m.message)}</td>
-<td>${esc(m.app_key)}</td>
-<td>${Number(m.is_read)===1?"خوانده‌شده":"خوانده‌نشده"}</td>
-<td>${Number(m.is_read)===1?"—":`<button class="light" onclick="markRead(${Number(m.id)})">علامت خوانده‌شده</button>`}</td>
-</tr>
-`).join("")||'<tr><td colspan="4">پیامی وجود ندارد</td></tr>';
-}catch(e){msg(e.message,true);}
+
+ try{
+
+  const r=await api("/admin/user-messages");
+
+  inbox=r.messages||[];
+
+  document.getElementById("inboxRows").innerHTML=inbox.map(m=>`
+
+   <tr>
+    <td>
+     <b>${esc(m.subject||"بدون موضوع")}</b>
+     <br>
+     ${esc(m.message)}
+    </td>
+
+    <td>${esc(m.app_key)}</td>
+
+    <td>
+     ${Number(m.is_read)===1?"خوانده‌شده":"خوانده‌نشده"}
+    </td>
+
+    <td>
+     ${
+      Number(m.is_read)===1
+      ?"—"
+      :`<button class="light" onclick="markRead(${Number(m.id)})">علامت خوانده‌شده</button>`
+     }
+    </td>
+   </tr>
+
+  `).join("")||'<tr><td colspan="4">پیامی وجود ندارد</td></tr>';
+
+ }catch(e){
+
+  msg(e.message,true);
+
+ }
+
 }
 
+/* علامت‌گذاری پیام خوانده‌شده */
 async function markRead(id){
-try{
-await api("/admin/user-message/read","POST",{id});
-await loadInbox();
-await loadStats();
-msg("پیام خوانده‌شده ثبت شد");
-}catch(e){msg(e.message,true);}
+
+ try{
+
+  await api("/admin/user-message/read","POST",{id});
+
+  await loadInbox();
+  await loadStats();
+
+  msg("پیام خوانده‌شده ثبت شد");
+
+ }catch(e){
+
+  msg(e.message,true);
+
+ }
+
 }
 
+/* دریافت نسخه برنامه */
 async function loadVersion(){
-try{
-const app=document.getElementById("versionApp").value;
-const r=await api("/app-version?app_key="+encodeURIComponent(app));
 
-if(!r.available){
-document.getElementById("versionCode").value="";
-document.getElementById("versionName").value="";
-document.getElementById("downloadUrl").value="";
-document.getElementById("versionMessage").value="";
-document.getElementById("forceUpdate").checked=false;
-alert("هنوز نسخه‌ای ثبت نشده است");
-return;
+ try{
+
+  const app=document.getElementById("versionApp").value;
+
+  const r=await api(
+   "/app-version?app_key="+encodeURIComponent(app)
+  );
+
+  if(!r.available){
+
+   document.getElementById("versionCode").value="";
+   document.getElementById("versionName").value="";
+   document.getElementById("downloadUrl").value="";
+   document.getElementById("versionMessage").value="";
+   document.getElementById("forceUpdate").checked=false;
+
+   alert("هنوز نسخه‌ای ثبت نشده است");
+
+   return;
+
+  }
+
+  document.getElementById("versionCode").value=r.version_code;
+  document.getElementById("versionName").value=r.version_name;
+  document.getElementById("downloadUrl").value=r.download_url;
+  document.getElementById("versionMessage").value=r.message||"";
+  document.getElementById("forceUpdate").checked=!!r.force_update;
+
+ }catch(e){
+
+  alert(e.message);
+
+ }
+
 }
 
-document.getElementById("versionCode").value=r.version_code;
-document.getElementById("versionName").value=r.version_name;
-document.getElementById("downloadUrl").value=r.download_url;
-document.getElementById("versionMessage").value=r.message||"";
-document.getElementById("forceUpdate").checked=!!r.force_update;
-}catch(e){alert(e.message);}
-}
-
+/* ذخیره نسخه برنامه */
 async function saveVersion(){
-const data={
-app_key:document.getElementById("versionApp").value,
-version_code:Number(document.getElementById("versionCode").value),
-version_name:document.getElementById("versionName").value.trim(),
-download_url:document.getElementById("downloadUrl").value.trim(),
-message:document.getElementById("versionMessage").value.trim(),
-force_update:document.getElementById("forceUpdate").checked
-};
 
-try{
-await api("/admin/app-version","POST",data);
-alert("نسخه با موفقیت ذخیره شد");
-}catch(e){alert(e.message);}
+ const data={
+
+  app_key:document.getElementById("versionApp").value,
+
+  version_code:Number(
+   document.getElementById("versionCode").value
+  ),
+
+  version_name:
+   document.getElementById("versionName").value.trim(),
+
+  download_url:
+   document.getElementById("downloadUrl").value.trim(),
+
+  message:
+   document.getElementById("versionMessage").value.trim(),
+
+  force_update:
+   document.getElementById("forceUpdate").checked
+
+ };
+
+ try{
+
+  await api("/admin/app-version","POST",data);
+
+  alert("نسخه با موفقیت ذخیره شد");
+
+ }catch(e){
+
+  alert(e.message);
+
+ }
+
 }
 
+/* بررسی ورود قبلی مدیر */
 if(token){
-document.getElementById("login").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
-refreshAll();
+
+ document.getElementById("login").classList.add("hidden");
+
+ document.getElementById("dashboard").classList.remove("hidden");
+
+ refreshAll();
+
 }
 </script>
 
