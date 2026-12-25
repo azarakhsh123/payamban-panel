@@ -4,1039 +4,763 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پنل مدیریت پیام‌بان</title>
+<meta name="theme-color" content="#1565c0">
+<title>پیام‌بان | رسانه‌ای برای آگاهی</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
 :root{
- --blue:#1565c0;
- --blue2:#1976d2;
- --dark:#183153;
- --bg:#f3f6fb;
- --white:#fff;
- --muted:#718096;
- --border:#e4eaf2;
- --red:#d32f2f;
- --green:#16834a;
-}
-*{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:var(--dark);
- font-family:Tahoma,Arial,sans-serif;
- font-size:14px;
-}
-header{
- background:linear-gradient(120deg,#0d47a1,#1976d2);
- color:white;
- padding:27px 15px;
- text-align:center;
- box-shadow:0 4px 18px #1565c033;
-}
-header h2{margin:0 0 9px;font-size:23px}
-header p{margin:0;color:#e3efff;font-size:12px}
-main{max-width:1150px;margin:25px auto;padding:0 15px}
-.card{
- background:white;
- border:1px solid var(--border);
- border-radius:17px;
- padding:22px;
- margin-bottom:18px;
- box-shadow:0 5px 20px #18315309;
-}
-h3{margin:0 0 20px;font-size:18px;color:var(--dark)}
-.hidden{display:none!important}
-.grid{
- display:grid;
- grid-template-columns:repeat(5,minmax(0,1fr));
- gap:13px;
- margin-bottom:20px;
-}
-.stat{
- background:white;
- border:1px solid var(--border);
- border-radius:15px;
- padding:20px 10px;
- text-align:center;
- box-shadow:0 4px 15px #18315308;
-}
-.stat span{display:block;color:var(--muted);font-size:13px}
-.stat b{
- display:block;
- font-size:27px;
- color:var(--blue);
- margin-top:12px;
-}
-.tabs{
- display:flex;
- flex-wrap:wrap;
- gap:9px;
- margin-bottom:22px;
-}
-button{
- border:0;
- border-radius:10px;
- padding:12px 18px;
- background:var(--blue);
- color:white;
- font:inherit;
- cursor:pointer;
- transition:.2s;
-}
-button:hover{background:#0d47a1;transform:translateY(-1px)}
-button.light{background:#eaf2ff;color:var(--blue)}
-button.light:hover{background:#d9e8ff}
-button.red{background:var(--red)}
-button.green{background:var(--green)}
-.tabs button{flex:1;min-width:120px}
-input,textarea,select{
- width:100%;
- padding:13px 14px;
- margin:7px 0 15px;
- border:1px solid #dce4ef;
- border-radius:10px;
- background:#fff;
- color:var(--dark);
- font:inherit;
- outline:none;
-}
-input:focus,textarea:focus,select:focus{
- border-color:var(--blue2);
- box-shadow:0 0 0 3px #1976d21a;
-}
-textarea{min-height:130px;resize:vertical;line-height:2}
-label{display:block;font-size:13px;color:#43536a}
-.tablebox{
- width:100%;
- overflow-x:auto;
- border:1px solid var(--border);
- border-radius:12px;
- margin-top:15px;
-}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{
- padding:14px 12px;
- border-bottom:1px solid var(--border);
- text-align:right;
- font-size:13px;
- vertical-align:middle;
-}
-th{background:#f4f7fc;color:#52647d;font-weight:bold}
-tr:last-child td{border-bottom:0}
-tr:hover td{background:#fafcff}
-small{color:var(--muted);line-height:1.8}
-#message{
- display:none;
- margin:12px 0 20px;
- padding:13px;
- border-radius:10px;
- line-height:1.8;
-}
-.ok{background:#e8f5e9;color:#176b35!important}
-.err{background:#ffebee;color:#a21b1b!important}
-.loginbox{
- max-width:430px;
- margin:65px auto;
-}
-.loginbox h3{text-align:center}
-.loginbox button{width:100%;margin-top:5px}
-.sectionhead{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- flex-wrap:wrap;
- margin-bottom:15px;
-}
-.sectionhead h3{margin:0}
-.actions{display:flex;flex-wrap:wrap;gap:5px}
-.checkrow{
- display:flex;
- align-items:center;
- gap:9px;
- margin:12px 0 20px;
-}
-.checkrow input{width:auto;margin:0}
-.footer{
- text-align:center;
- color:#94a3b8;
- font-size:12px;
- padding:10px 0 25px;
+  --blue:#1565c0;
+  --blue2:#1976d2;
+  --dark:#183153;
+  --bg:#f3f6fb;
+  --white:#fff;
+  --muted:#718096;
+  --border:#e4eaf2;
 }
 
-/* ویرایشگر متن شبیه وردپرس */
-.editor-help{
- color:var(--muted);
- font-size:12px;
- line-height:2;
- margin:-5px 0 12px;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--dark);
+  font-family:'Vazirmatn',Tahoma,sans-serif;
 }
-.tox-tinymce{
- border:1px solid #dce4ef!important;
- border-radius:10px!important;
- overflow:hidden!important;
+
+a{text-decoration:none;color:inherit}
+
+.header{
+  background:linear-gradient(120deg,#0d47a1,#1976d2);
+  color:white;
+  padding:22px 5%;
 }
-.tox .tox-toolbar,
-.tox .tox-toolbar__overflow,
-.tox .tox-toolbar__primary{
- background:#f7f9fc!important;
+
+.header-inner{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
 }
-.tox .tox-edit-area::before{
- border:0!important;
+
+.logo{
+  font-size:27px;
+  font-weight:800;
 }
-.tox .tox-statusbar{
- direction:ltr!important;
+
+.logo small{
+  display:block;
+  font-size:12px;
+  font-weight:400;
+  opacity:.85;
 }
-.tox .tox-edit-area iframe{
- background:#fff!important;
+
+.nav{
+  display:flex;
+  gap:22px;
+  font-size:14px;
+}
+
+.nav a:hover{opacity:.75}
+
+.hero{
+  background:linear-gradient(120deg,#1565c0,#42a5f5);
+  color:white;
+  padding:45px 20px;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:30px;
+  margin:0 0 12px;
+}
+
+.hero p{
+  margin:0;
+  opacity:.9;
+  font-size:14px;
+}
+
+.container{
+  max-width:1200px;
+  margin:30px auto;
+  padding:0 18px;
+}
+
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.section-title h2{
+  font-size:21px;
+  margin:0;
+  border-right:4px solid var(--blue);
+  padding-right:12px;
+}
+
+.search-box{
+  display:flex;
+  gap:8px;
+  margin-bottom:20px;
+}
+
+.search-box input{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px 15px;
+  font-family:inherit;
+  font-size:14px;
+  outline:none;
+  background:white;
+}
+
+.search-box input:focus{
+  border-color:var(--blue);
+}
+
+.categories{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.category{
+  border:1px solid var(--border);
+  background:white;
+  color:var(--dark);
+  padding:8px 15px;
+  border-radius:30px;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:13px;
+}
+
+.category.active,
+.category:hover{
+  background:var(--blue);
+  color:white;
+  border-color:var(--blue);
+}
+
+.posts{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+
+.post-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.post-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 28px #18315312;
+}
+
+.post-image{
+  width:100%;
+  height:205px;
+  object-fit:cover;
+  background:#e8eef7;
+  display:block;
+}
+
+.post-content{padding:18px}
+
+.post-category{
+  display:inline-block;
+  background:#e8f2ff;
+  color:var(--blue);
+  border-radius:20px;
+  padding:5px 11px;
+  font-size:11px;
+  margin-bottom:10px;
+}
+
+.post-title{
+  font-size:17px;
+  line-height:1.9;
+  margin:0 0 9px;
+  font-weight:700;
+}
+
+.post-description{
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+  margin:0;
+}
+
+.post-date{
+  color:#98a3b3;
+  font-size:11px;
+  margin-top:14px;
+}
+
+.empty{
+  background:white;
+  border:1px solid var(--border);
+  padding:35px;
+  text-align:center;
+  border-radius:15px;
+  color:var(--muted);
+  grid-column:1/-1;
+}
+
+.loading{
+  text-align:center;
+  padding:40px;
+  color:var(--muted);
+  grid-column:1/-1;
+}
+
+.article{
+  display:none;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:30px;
+}
+
+.back{
+  background:#e8f2ff;
+  color:var(--blue);
+  border:0;
+  padding:9px 16px;
+  border-radius:9px;
+  cursor:pointer;
+  font-family:inherit;
+  margin-bottom:20px;
+}
+
+.article h1{
+  font-size:25px;
+  line-height:1.9;
+}
+
+.article-meta{
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:20px;
+}
+
+.article-image{
+  width:100%;
+  max-height:430px;
+  object-fit:contain;
+  border-radius:13px;
+  margin-bottom:20px;
+  background:#f3f6fb;
+}
+
+.article-body{
+  font-size:16px;
+  line-height:2.3;
+  overflow-wrap:anywhere;
+  color:#26364b;
+}
+
+.article-body img{
+  max-width:100%;
+  height:auto;
+  border-radius:12px;
+}
+
+.article-body table{
+  width:100%;
+  border-collapse:collapse;
+  margin:20px 0;
+  overflow-x:auto;
+}
+
+.article-body td,
+.article-body th{
+  border:1px solid #dce4ef;
+  padding:10px;
+}
+
+.article-body a{
+  color:#1565c0;
+  text-decoration:underline;
+}
+
+.article-body blockquote{
+  border-right:4px solid var(--blue);
+  margin:18px 0;
+  padding:10px 16px;
+  background:#f3f7fc;
+}
+
+.article-body iframe{
+  max-width:100%;
+}
+
+.footer{
+  margin-top:60px;
+  background:#102b4b;
+  color:white;
+  text-align:center;
+  padding:28px 15px;
+  font-size:13px;
 }
 
 @media(max-width:850px){
- .grid{grid-template-columns:repeat(3,1fr)}
+  .posts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:550px){
- main{padding:0 10px;margin:14px auto}
- header{padding:23px 10px}
- header h2{font-size:20px}
- .card{padding:15px;border-radius:13px}
- .grid{grid-template-columns:repeat(2,1fr);gap:9px}
- .stat{padding:16px 7px}
- .stat b{font-size:23px}
- .tabs button{min-width:calc(50% - 8px);padding:11px 8px}
- button{padding:11px 13px;font-size:12px}
- h3{font-size:16px}
+
+@media(max-width:560px){
+  .posts{grid-template-columns:1fr}
+  .header-inner{flex-direction:column}
+  .nav{gap:15px}
+  .hero h1{font-size:23px}
+  .article{padding:16px}
+  .article h1{font-size:21px}
 }
 </style>
-
-<!-- کتابخانه ویرایشگر TinyMCE -->
-<script src="https://cdn.jsdelivr.net/npm/tinymce@7/tinymce.min.js"></script>
-
 </head>
 
 <body>
 
-<header>
-<h2>پنل مدیریت پیام‌بان</h2>
-<p>سامانه مدیریت مطالب و برنامه‌ها</p>
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      پیام‌بان
+      <small>رسانه‌ای برای آگاهی و اندیشه</small>
+    </div>
+
+    <nav class="nav">
+      <a href="#" onclick="showHome();return false">صفحه اصلی</a>
+      <a href="#posts">مطالب</a>
+    </nav>
+  </div>
 </header>
 
-<main>
-
-<div id="login" class="card loginbox">
-<h3>ورود مدیر</h3>
-<label>ایمیل مدیر</label>
-<input id="email" type="email" placeholder="ایمیل مدیر">
-<label>رمز عبور</label>
-<input id="password" type="password" placeholder="رمز عبور">
-<button onclick="login()">ورود به پنل</button>
-</div>
-
-<div id="dashboard" class="hidden">
-
-<div class="grid">
-<div class="stat"><span>مطالب فعال</span><b id="active">۰</b></div>
-<div class="stat"><span>بازدیدها</span><b id="views">۰</b></div>
-<div class="stat"><span>کاربران آنلاین</span><b id="online">۰</b></div>
-<div class="stat"><span>پیام کاربران</span><b id="inbox">۰</b></div>
-<div class="stat"><span>خوانده‌نشده</span><b id="unread">۰</b></div>
-</div>
-
-<div class="card">
-
-<div class="tabs">
-<button onclick="showTab('posts')">مطالب منتشرشده</button>
-<button onclick="showTab('inboxTab')">پیام کاربران</button>
-<button onclick="showTab('versionTab')">نسخه برنامه</button>
-<button class="red" onclick="logout()">خروج</button>
-</div>
-
-<div id="message"></div>
-
-<section id="posts">
-<div class="sectionhead">
-<h3>مدیریت مطالب</h3>
-<button onclick="newPost()">＋ انتشار مطلب جدید</button>
-</div>
-
-<label>جست‌وجو</label>
-<input id="search" placeholder="جست‌وجو در عنوان و متن مطالب..." oninput="renderPosts()">
-
-<label>فیلتر برنامه</label>
-<select id="filter" onchange="renderPosts()">
-<option value="">همه برنامه‌ها</option>
-<option value="all">عمومی</option>
-<option value="payamban">پیام‌بان</option>
-<option value="calculator">ماشین‌حساب</option>
-</select>
-
-<button class="light" onclick="loadPosts()">بروزرسانی فهرست</button>
-
-<div class="tablebox">
-<table>
-<thead>
-<tr>
-<th>عنوان مطلب</th>
-<th>برنامه</th>
-<th>شناسه</th>
-<th>بازدید</th>
-<th>عملیات</th>
-</tr>
-</thead>
-<tbody id="postRows"></tbody>
-</table>
-</div>
+<section class="hero">
+  <h1>به پیام‌بان خوش آمدید</h1>
+  <p>دریچه‌ای به سوی مطالب خواندنی، آموزشی و تحلیلی</p>
 </section>
 
-<section id="inboxTab" class="hidden">
-<div class="sectionhead">
-<h3>پیام‌های کاربران</h3>
-<button class="light" onclick="loadInbox()">بروزرسانی</button>
-</div>
-<div class="tablebox">
-<table>
-<thead>
-<tr>
-<th>موضوع و پیام</th>
-<th>برنامه</th>
-<th>وضعیت</th>
-<th>عملیات</th>
-</tr>
-</thead>
-<tbody id="inboxRows"></tbody>
-</table>
-</div>
-</section>
+<main class="container">
 
-<section id="versionTab" class="hidden">
-<h3>مدیریت نسخه برنامه</h3>
+  <section id="homeSection">
 
-<label>انتخاب برنامه</label>
-<select id="versionApp">
-<option value="calculator">ماشین‌حساب</option>
-<option value="payamban">پیام‌بان</option>
-</select>
+    <div class="section-title" id="posts">
+      <h2>آخرین مطالب</h2>
+    </div>
 
-<button class="light" onclick="loadVersion()">دریافت نسخه فعلی</button>
+    <div class="search-box">
+      <input id="searchInput"
+        type="search"
+        placeholder="جست‌وجو در مطالب..."
+        oninput="renderPosts()">
+    </div>
 
-<label>شماره نسخه</label>
-<input id="versionCode" type="number" min="1">
+    <div class="categories" id="categories">
+      <button class="category active"
+        onclick="selectCategory('همه',this)">همه مطالب</button>
+    </div>
 
-<label>نام نسخه</label>
-<input id="versionName" placeholder="مثلاً 2.0">
+    <div class="posts" id="postsList">
+      <div class="loading">در حال دریافت مطالب...</div>
+    </div>
 
-<label>لینک مستقیم APK</label>
-<input id="downloadUrl" type="url" placeholder="https://...">
+  </section>
 
-<label>پیام بروزرسانی</label>
-<textarea id="versionMessage" placeholder="متن پیام بروزرسانی..."></textarea>
-
-<label class="checkrow">
-<input id="forceUpdate" type="checkbox">
-بروزرسانی اجباری
-</label>
-
-<button onclick="saveVersion()">ذخیره نسخه</button>
-</section>
-
-</div>
-</div>
-
-<div id="editor" class="card hidden">
-<h3 id="editorTitle">انتشار مطلب</h3>
-
-<input id="messageId" type="hidden">
-
-<label>عنوان مطلب</label>
-<input id="title" placeholder="عنوان مطلب">
-
-<label>برنامه</label>
-<select id="appKey">
-<option value="all">همه برنامه‌ها</option>
-<option value="payamban">پیام‌بان</option>
-<option value="calculator">ماشین‌حساب</option>
-</select>
-
-<label>موضوع یا دسته‌بندی</label>
-<input id="subject" placeholder="موضوع مطلب">
-
-<label>شناسه صفحه</label>
-<input id="pageKey" value="all">
-
-<label>متن مطلب</label>
-<p class="editor-help">
-متن خود را در ویرایشگر بنویسید و قالب‌بندی کنید. قالب‌بندی هنگام ارسال به سرور به‌صورت HTML ذخیره می‌شود.
-</p>
-
-<textarea id="body" placeholder="متن مطلب را بنویسید..."></textarea>
-
-<label>آدرس تصویر اصلی مطلب</label>
-<input id="imageUrl" type="url" placeholder="https://...">
-
-<label>لینک مطلب</label>
-<input id="linkUrl" type="url" placeholder="https://...">
-
-<button onclick="savePost()">ذخیره مطلب</button>
-<button class="light" onclick="closeEditor()">انصراف</button>
-</div>
-
-<div class="footer">سامانه مدیریت پیام‌بان</div>
+  <section class="article" id="articleSection">
+    <button class="back" onclick="showHome()">← بازگشت به مطالب</button>
+    <div id="articleContent"></div>
+  </section>
 
 </main>
 
+<footer class="footer">
+  <div>پیام‌بان | رسانه‌ای برای آگاهی</div>
+  <div style="margin-top:8px;opacity:.7">
+    © تمامی حقوق محفوظ است.
+  </div>
+</footer>
+
 <script>
-const API="https://payamban-api.ebrahimi5794.workers.dev";
+/* تنظیمات اتصال به سرور پیام‌بان */
 
-/* کلید توکن فعلی حفظ شده است */
-let token=sessionStorage.getItem("payamban_token")||"";
+const API = "https://api.payambanpanel.ir";
+const APP_KEY = "payamban";
 
-let posts=[];
-let inbox=[];
-let editorReady=false;
+let allPosts = [];
+let currentCategory = "همه";
 
-/* پیام‌های پنل */
-function msg(t,error=false){
- const e=document.getElementById("message");
- e.style.display="block";
- e.className=error?"err":"ok";
- e.textContent=t;
-}
+/* دریافت مطالب از سرور */
 
-/* ارتباط با سرور */
-async function api(path,method="GET",data=null){
-
- const headers={"Content-Type":"application/json"};
-
- if(token){
-  headers.Authorization="Bearer "+token;
- }
-
- const response=await fetch(API+path,{
-  method,
-  headers,
-  body:data?JSON.stringify(data):undefined
- });
-
- let result;
-
- try{
-  result=await response.json();
- }catch(e){
-  throw new Error("پاسخ سرور معتبر نیست");
- }
-
- if(!response.ok||result.success===false){
-  throw new Error(result.error||"خطای سرور");
- }
-
- return result;
-}
-
-/* ورود مدیر */
-async function login(){
-
- try{
-
-  const r=await api("/login","POST",{
-   email:document.getElementById("email").value.trim(),
-   password:document.getElementById("password").value
-  });
-
-  token=r.token;
-
-  if(!token){
-   throw new Error("توکن دریافت نشد");
-  }
-
-  sessionStorage.setItem("payamban_token",token);
-
-  document.getElementById("login").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
-
-  await refreshAll();
-
- }catch(e){
-  alert(e.message);
- }
-}
-
-/* خروج */
-async function logout(){
-
- token="";
-
- sessionStorage.removeItem("payamban_token");
-
- location.reload();
-}
-
-/* بروزرسانی اطلاعات */
-async function refreshAll(){
-
- try{
-
-  await api("/verify");
-
-  await loadStats();
-  await loadPosts();
-
- }catch(e){
-
-  alert(e.message);
-  logout();
-
- }
-}
-
-/* آمار */
-async function loadStats(){
-
- const s=await api("/stats");
-
- document.getElementById("active").textContent=s.active_messages??0;
- document.getElementById("views").textContent=s.total_reads??0;
- document.getElementById("online").textContent=s.online_total??0;
- document.getElementById("inbox").textContent=s.user_messages??0;
- document.getElementById("unread").textContent=s.unread_user_messages??0;
-}
-
-/* دریافت مطالب */
 async function loadPosts(){
 
- try{
+  const list = document.getElementById("postsList");
+  list.innerHTML = '<div class="loading">در حال دریافت مطالب...</div>';
 
-  const r=await api("/admin/messages");
+  try{
 
-  posts=r.messages||[];
+    const response = await fetch(
+      API + "/messages?app_key=" + encodeURIComponent(APP_KEY),
+      {method:"GET"}
+    );
 
+    if(!response.ok){
+      throw new Error("خطا در دریافت اطلاعات سرور");
+    }
+
+    const result = await response.json();
+
+    let data = Array.isArray(result)
+      ? result
+      : result.messages || result.data || result.items || [];
+
+    if(!Array.isArray(data)){
+      data = [];
+    }
+
+    allPosts = data.filter(item =>
+      item && (item.message || item.body || item.title)
+    );
+
+    allPosts.sort((a,b)=>{
+      return new Date(b.created_at || b.date || 0) -
+             new Date(a.created_at || a.date || 0);
+    });
+
+    createCategories();
+    renderPosts();
+
+  }catch(error){
+
+    list.innerHTML =
+      '<div class="empty">دریافت مطالب با خطا مواجه شد. اتصال سرور و تنظیمات API را بررسی کنید.</div>';
+
+    console.error(error);
+  }
+}
+
+/* استخراج متن ساده برای خلاصه مطلب */
+
+function plainText(html){
+
+  const div = document.createElement("div");
+  div.innerHTML = html || "";
+  return (div.textContent || div.innerText || "").trim();
+}
+
+/* جلوگیری از اجرای کدهای ناخواسته در محتوای HTML */
+
+function safeHTML(html){
+
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html || "", "text/html");
+
+  const allowed = [
+    "P","BR","B","STRONG","I","EM","U","S",
+    "H1","H2","H3","H4","UL","OL","LI",
+    "BLOCKQUOTE","A","IMG","TABLE","THEAD",
+    "TBODY","TR","TD","TH","DIV","SPAN",
+    "HR","SUB","SUP","PRE","CODE"
+  ];
+
+  function clean(parent){
+
+    [...parent.childNodes].forEach(node=>{
+
+      if(node.nodeType === 8){
+        node.remove();
+        return;
+      }
+
+      if(node.nodeType !== 1) return;
+
+      if(!allowed.includes(node.tagName)){
+        const fragment = doc.createDocumentFragment();
+
+        while(node.firstChild){
+          fragment.appendChild(node.firstChild);
+        }
+
+        node.replaceWith(fragment);
+        return;
+      }
+
+      [...node.attributes].forEach(attr=>{
+
+        const name = attr.name.toLowerCase();
+        const value = attr.value.trim();
+
+        if(name.startsWith("on") || name === "srcdoc"){
+          node.removeAttribute(attr.name);
+          return;
+        }
+
+        if(["href","src"].includes(name)){
+
+          const valid =
+            value.startsWith("https://") ||
+            value.startsWith("http://") ||
+            value.startsWith("mailto:");
+
+          if(!valid){
+            node.removeAttribute(attr.name);
+          }
+
+          return;
+        }
+
+        if(
+          name === "style" &&
+          !/^(color|background-color|text-align|font-weight|font-style|text-decoration|direction|width|height|border|padding|margin|font-size)(\s*:|;)/i.test(value)
+        ){
+          node.removeAttribute("style");
+          return;
+        }
+
+        if(![
+          "href","src","alt","title","target",
+          "style","colspan","rowspan","width","height"
+        ].includes(name)){
+          node.removeAttribute(attr.name);
+        }
+      });
+
+      if(node.tagName === "A"){
+        node.setAttribute("rel","noopener noreferrer");
+        node.setAttribute("target","_blank");
+      }
+
+      clean(node);
+    });
+  }
+
+  clean(doc.body);
+  return doc.body.innerHTML;
+}
+
+/* ساخت دسته‌بندی‌ها */
+
+function createCategories(){
+
+  const box = document.getElementById("categories");
+  const categories = [
+    ...new Set(
+      allPosts.map(p=>p.subject || p.category || "عمومی")
+    )
+  ];
+
+  box.innerHTML =
+    '<button class="category active" onclick="selectCategory(\'همه\',this)">همه مطالب</button>';
+
+  categories.forEach(category=>{
+
+    const btn = document.createElement("button");
+    btn.className = "category";
+    btn.textContent = category;
+
+    btn.onclick = ()=>selectCategory(category,btn);
+
+    box.appendChild(btn);
+  });
+}
+
+function selectCategory(category,button){
+
+  currentCategory = category;
+
+  document.querySelectorAll(".category").forEach(btn=>{
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
   renderPosts();
-
- }catch(e){
-
-  msg(e.message,true);
-
- }
 }
 
-/* حذف تگ‌های HTML برای نمایش خلاصه مطلب در جدول */
-function plainText(value){
+/* نمایش کارت مطالب */
 
- return String(value??"")
-  .replace(/<[^>]*>/g," ")
-  .replace(/&nbsp;/g," ")
-  .replace(/\s+/g," ")
-  .trim();
-}
-
-/* نمایش مطالب */
 function renderPosts(){
 
- const q=document.getElementById("search").value.toLowerCase();
- const f=document.getElementById("filter").value;
+  const list = document.getElementById("postsList");
+  const search = document.getElementById("searchInput")
+    .value.trim().toLowerCase();
 
- const list=posts.filter(p=>{
+  const filtered = allPosts.filter(post=>{
 
-  const content=(
-   (p.title||"")+" "+
-   (p.subject||"")+" "+
-   plainText(p.message)
-  ).toLowerCase();
+    const title = post.title || "";
+    const body = plainText(post.message || post.body || "");
+    const category = post.subject || post.category || "عمومی";
 
-  return (!q||content.includes(q))&&(!f||p.app_key===f);
+    const matchesSearch =
+      (title + " " + body + " " + category)
+      .toLowerCase().includes(search);
 
- });
+    const matchesCategory =
+      currentCategory === "همه" ||
+      category === currentCategory;
 
- document.getElementById("postRows").innerHTML=list.map(p=>`
+    return matchesSearch && matchesCategory;
+  });
 
-  <tr>
-   <td>
-    <b>${esc(p.title)}</b>
-    <br>
-    <small>${esc(plainText(p.message).slice(0,100))}</small>
-   </td>
-
-   <td>${esc(p.app_key)}</td>
-   <td>${esc(p.id)}</td>
-   <td>${esc(p.views||0)}</td>
-
-   <td>
-    <div class="actions">
-     <button class="light" onclick="editPost(${Number(p.id)})">ویرایش</button>
-     <button class="red" onclick="deletePost(${Number(p.id)})">حذف</button>
-    </div>
-   </td>
-  </tr>
-
- `).join("")||'<tr><td colspan="5">مطلبی وجود ندارد</td></tr>';
-}
-
-/* ایمن‌سازی متن‌های نمایشی */
-function esc(v){
-
- return String(v??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
-
-}
-
-/* راه‌اندازی ویرایشگر TinyMCE */
-async function initRichEditor(){
-
- if(editorReady && tinymce.get("body")){
-  return;
- }
-
- if(typeof tinymce==="undefined"){
-  throw new Error("ویرایشگر بارگذاری نشد. اتصال اینترنت را بررسی کنید.");
- }
-
- await tinymce.init({
-
-  target:document.getElementById("body"),
-
-  height:380,
-
-  menubar:"edit insert view format table",
-
-  plugins:[
-   "lists",
-   "link",
-   "image",
-   "table",
-   "code",
-   "wordcount",
-   "directionality",
-   "autolink"
-  ],
-
-  toolbar:[
-   "undo redo | blocks | bold italic underline strikethrough",
-   "forecolor backcolor | alignright aligncenter alignleft alignjustify",
-   "bullist numlist | outdent indent",
-   "link image table | ltr rtl | removeformat code"
-  ],
-
-  toolbar_mode:"sliding",
-
-  directionality:"rtl",
-
-  language:"en",
-
-  branding:false,
-  promotion:false,
-
-  resize:true,
-  statusbar:true,
-
-  image_title:true,
-  image_caption:true,
-  automatic_uploads:false,
-
-  link_default_target:"_blank",
-
-  block_formats:
-   "پاراگراف=p; عنوان ۱=h1; عنوان ۲=h2; عنوان ۳=h3; عنوان ۴=h4; نقل قول=blockquote",
-
-  content_style:`
-   body{
-    direction:rtl;
-    text-align:right;
-    font-family:Tahoma,Arial,sans-serif;
-    font-size:15px;
-    line-height:2.1;
-    color:#183153;
-    padding:12px;
-   }
-   img{
-    max-width:100%;
-    height:auto;
-    border-radius:8px;
-   }
-   a{
-    color:#1565c0;
-   }
-   blockquote{
-    border-right:4px solid #1565c0;
-    margin-right:0;
-    padding-right:14px;
-    color:#52647d;
-   }
-  `,
-
-  setup:function(editor){
-
-   editor.on("init",function(){
-
-    editorReady=true;
-
-   });
-
+  if(!filtered.length){
+    list.innerHTML =
+      '<div class="empty">مطلبی برای نمایش پیدا نشد.</div>';
+    return;
   }
 
- });
+  list.innerHTML = "";
 
- editorReady=true;
-}
+  filtered.forEach(post=>{
 
-/* تنظیم محتوای ویرایشگر */
-function setEditorContent(value){
+    const title = post.title || "بدون عنوان";
+    const body = post.message || post.body || "";
+    const category = post.subject || post.category || "عمومی";
+    const image = post.image_url || post.imageUrl || "";
+    const date = post.created_at || post.date || "";
 
- const editor=typeof tinymce!=="undefined"
-  ?tinymce.get("body")
-  :null;
+    const card = document.createElement("article");
+    card.className = "post-card";
 
- if(editor){
-  editor.setContent(value||"");
- }else{
-  document.getElementById("body").value=value||"";
- }
+    if(image){
+      const img = document.createElement("img");
+      img.className = "post-image";
+      img.src = image;
+      img.alt = title;
+      img.loading = "lazy";
+      img.onerror = ()=>img.remove();
+      card.appendChild(img);
+    }
 
-}
+    const content = document.createElement("div");
+    content.className = "post-content";
 
-/* دریافت محتوای HTML ویرایشگر */
-function getEditorContent(){
+    const categoryElement = document.createElement("span");
+    categoryElement.className = "post-category";
+    categoryElement.textContent = category;
 
- const editor=typeof tinymce!=="undefined"
-  ?tinymce.get("body")
-  :null;
+    const heading = document.createElement("h3");
+    heading.className = "post-title";
+    heading.textContent = title;
 
- if(editor){
+    const description = document.createElement("p");
+    description.className = "post-description";
+    description.textContent = plainText(body).slice(0,150);
 
-  editor.save();
+    const dateElement = document.createElement("div");
+    dateElement.className = "post-date";
+    dateElement.textContent = formatDate(date);
 
-  return editor.getContent();
+    content.append(
+      categoryElement,
+      heading,
+      description,
+      dateElement
+    );
 
- }
+    card.appendChild(content);
 
- return document.getElementById("body").value;
+    card.onclick = ()=>openArticle(post);
 
-}
-
-/* انتشار مطلب جدید */
-async function newPost(){
-
- document.getElementById("editorTitle").textContent="انتشار مطلب جدید";
-
- document.getElementById("messageId").value="";
- document.getElementById("title").value="";
- document.getElementById("subject").value="";
- document.getElementById("appKey").value="all";
- document.getElementById("pageKey").value="all";
- document.getElementById("imageUrl").value="";
- document.getElementById("linkUrl").value="";
-
- document.getElementById("editor").classList.remove("hidden");
-
- try{
-
-  await initRichEditor();
-
-  setEditorContent("");
-
-  document.getElementById("editor").scrollIntoView({
-   behavior:"smooth",
-   block:"start"
+    list.appendChild(card);
   });
-
- }catch(e){
-
-  alert(e.message);
-
- }
-
 }
 
-/* ویرایش مطلب قبلی */
-async function editPost(id){
+/* نمایش صفحه اختصاصی مطلب */
 
- const p=posts.find(x=>Number(x.id)===Number(id));
+function openArticle(post){
 
- if(!p)return;
+  document.getElementById("homeSection").style.display = "none";
 
- document.getElementById("editorTitle").textContent="ویرایش مطلب";
+  const section = document.getElementById("articleSection");
+  section.style.display = "block";
 
- document.getElementById("messageId").value=p.id;
- document.getElementById("title").value=p.title||"";
- document.getElementById("subject").value=p.subject||"";
- document.getElementById("appKey").value=p.app_key||"all";
- document.getElementById("pageKey").value=p.page_key||"all";
- document.getElementById("imageUrl").value=p.image_url||"";
- document.getElementById("linkUrl").value=p.link_url||"";
+  const title = post.title || "بدون عنوان";
+  const body = post.message || post.body || "";
+  const category = post.subject || post.category || "عمومی";
+  const image = post.image_url || post.imageUrl || "";
+  const date = post.created_at || post.date || "";
+  const link = post.link_url || post.linkUrl || "";
 
- document.getElementById("editor").classList.remove("hidden");
+  document.getElementById("articleContent").innerHTML = `
+    <div class="post-category">${escapeHTML(category)}</div>
+    <h1>${escapeHTML(title)}</h1>
+    <div class="article-meta">${escapeHTML(formatDate(date))}</div>
+    ${image ? `<img class="article-image" src="${safeURL(image)}" alt="${escapeHTML(title)}">` : ""}
+    <div class="article-body">${safeHTML(body)}</div>
+    ${link ? `<p><a href="${safeURL(link)}" target="_blank" rel="noopener noreferrer">مشاهده لینک مرتبط</a></p>` : ""}
+  `;
 
- try{
-
-  await initRichEditor();
-
-  setEditorContent(p.message||"");
-
-  document.getElementById("editor").scrollIntoView({
-   behavior:"smooth",
-   block:"start"
-  });
-
- }catch(e){
-
-  alert(e.message);
-
- }
-
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* بستن ویرایشگر */
-function closeEditor(){
+function showHome(){
 
- document.getElementById("editor").classList.add("hidden");
+  document.getElementById("articleSection").style.display = "none";
+  document.getElementById("homeSection").style.display = "block";
 
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* ذخیره یا ویرایش مطلب */
-async function savePost(){
+function escapeHTML(value){
 
- const id=document.getElementById("messageId").value;
-
- const data={
-
-  title:document.getElementById("title").value.trim(),
-
-  subject:document.getElementById("subject").value.trim(),
-
-  /* متن قالب‌بندی‌شده HTML */
-  message:getEditorContent().trim(),
-
-  app_key:document.getElementById("appKey").value,
-
-  page_key:
-   document.getElementById("pageKey").value.trim()||"all",
-
-  image_url:
-   document.getElementById("imageUrl").value.trim()||null,
-
-  link_url:
-   document.getElementById("linkUrl").value.trim()||null
-
- };
-
- if(!data.title||!plainText(data.message)){
-  alert("عنوان و متن مطلب الزامی است");
-  return;
- }
-
- if(id){
-  data.message_id=Number(id);
- }
-
- try{
-
-  await api(id?"/edit-message":"/send","POST",data);
-
-  closeEditor();
-
-  await loadPosts();
-  await loadStats();
-
-  msg(id?"مطلب ویرایش شد":"مطلب منتشر شد");
-
- }catch(e){
-
-  alert(e.message);
-
- }
-
+  return String(value || "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[char]));
 }
 
-/* حذف مطلب */
-async function deletePost(id){
+function safeURL(value){
 
- if(!confirm("این مطلب برای همیشه حذف شود؟"))return;
+  try{
+    const url = new URL(value,location.origin);
 
- try{
+    if(url.protocol === "https:" || url.protocol === "http:"){
+      return escapeHTML(url.href);
+    }
 
-  await api("/delete-message","POST",{
-   message_id:Number(id)
-  });
+  }catch(e){}
 
-  await loadPosts();
-  await loadStats();
-
-  msg("مطلب حذف شد");
-
- }catch(e){
-
-  msg(e.message,true);
-
- }
-
+  return "";
 }
 
-/* تغییر تب */
-function showTab(id){
+function formatDate(value){
 
- ["posts","inboxTab","versionTab"].forEach(x=>
-  document.getElementById(x).classList.toggle("hidden",x!==id)
- );
+  if(!value) return "";
 
- if(id==="inboxTab")loadInbox();
+  const date = new Date(value);
 
- if(id==="versionTab")loadVersion();
+  if(isNaN(date.getTime())) return "";
 
-}
-
-/* دریافت پیام کاربران */
-async function loadInbox(){
-
- try{
-
-  const r=await api("/admin/user-messages");
-
-  inbox=r.messages||[];
-
-  document.getElementById("inboxRows").innerHTML=inbox.map(m=>`
-
-   <tr>
-    <td>
-     <b>${esc(m.subject||"بدون موضوع")}</b>
-     <br>
-     ${esc(m.message)}
-    </td>
-
-    <td>${esc(m.app_key)}</td>
-
-    <td>
-     ${Number(m.is_read)===1?"خوانده‌شده":"خوانده‌نشده"}
-    </td>
-
-    <td>
-     ${
-      Number(m.is_read)===1
-      ?"—"
-      :`<button class="light" onclick="markRead(${Number(m.id)})">علامت خوانده‌شده</button>`
-     }
-    </td>
-   </tr>
-
-  `).join("")||'<tr><td colspan="4">پیامی وجود ندارد</td></tr>';
-
- }catch(e){
-
-  msg(e.message,true);
-
- }
-
-}
-
-/* علامت‌گذاری پیام خوانده‌شده */
-async function markRead(id){
-
- try{
-
-  await api("/admin/user-message/read","POST",{id});
-
-  await loadInbox();
-  await loadStats();
-
-  msg("پیام خوانده‌شده ثبت شد");
-
- }catch(e){
-
-  msg(e.message,true);
-
- }
-
-}
-
-/* دریافت نسخه برنامه */
-async function loadVersion(){
-
- try{
-
-  const app=document.getElementById("versionApp").value;
-
-  const r=await api(
-   "/app-version?app_key="+encodeURIComponent(app)
-  );
-
-  if(!r.available){
-
-   document.getElementById("versionCode").value="";
-   document.getElementById("versionName").value="";
-   document.getElementById("downloadUrl").value="";
-   document.getElementById("versionMessage").value="";
-   document.getElementById("forceUpdate").checked=false;
-
-   alert("هنوز نسخه‌ای ثبت نشده است");
-
-   return;
-
+  try{
+    return new Intl.DateTimeFormat("fa-IR",{
+      year:"numeric",
+      month:"long",
+      day:"numeric"
+    }).format(date);
+  }catch(e){
+    return "";
   }
-
-  document.getElementById("versionCode").value=r.version_code;
-  document.getElementById("versionName").value=r.version_name;
-  document.getElementById("downloadUrl").value=r.download_url;
-  document.getElementById("versionMessage").value=r.message||"";
-  document.getElementById("forceUpdate").checked=!!r.force_update;
-
- }catch(e){
-
-  alert(e.message);
-
- }
-
 }
 
-/* ذخیره نسخه برنامه */
-async function saveVersion(){
+/* شروع سایت */
 
- const data={
+loadPosts();
 
-  app_key:document.getElementById("versionApp").value,
-
-  version_code:Number(
-   document.getElementById("versionCode").value
-  ),
-
-  version_name:
-   document.getElementById("versionName").value.trim(),
-
-  download_url:
-   document.getElementById("downloadUrl").value.trim(),
-
-  message:
-   document.getElementById("versionMessage").value.trim(),
-
-  force_update:
-   document.getElementById("forceUpdate").checked
-
- };
-
- try{
-
-  await api("/admin/app-version","POST",data);
-
-  alert("نسخه با موفقیت ذخیره شد");
-
- }catch(e){
-
-  alert(e.message);
-
- }
-
-}
-
-/* بررسی ورود قبلی مدیر */
-if(token){
-
- document.getElementById("login").classList.add("hidden");
-
- document.getElementById("dashboard").classList.remove("hidden");
-
- refreshAll();
-
-}
 </script>
 
 </body>
